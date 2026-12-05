@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sajang-calc.salesfather.workers.dev/sitemap.xml

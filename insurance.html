@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4대보험 사업자 부담금 계산기 (2026년 요율·산재 업종별) | 사장님 계산소</title>
+  <meta name="description" content="직원 월급을 넣으면 2026년 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9%+고용안정, 산재 업종별)로 근로자 부담분, 사업주 부담분, 사장님 총 인건비를 계산합니다." />
+  <meta name="keywords" content="4대보험 계산기, 사업주 부담금, 4대보험 사업자 부담, 2026 4대보험 요율, 산재보험 요율, 고용안정 직업능력개발, 인건비 계산" />
+  <link rel="canonical" href="https://sajang-calc.salesfather.workers.dev/insurance.html" />
+  <meta name="theme-color" content="#1d4fd7" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="사장님 계산소" />
+  <meta property="og:title" content="4대보험 사업자 부담금 계산기 (2026년 요율)" />
+  <meta property="og:description" content="직원 1명 뽑으면 4대보험까지 한 달에 얼마? 근로자·사업주 부담분과 총 인건비를 바로 계산." />
+  <meta property="og:url" content="https://sajang-calc.salesfather.workers.dev/insurance.html" />
+  <meta property="og:image" content="https://sajang-calc.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 애드센스 승인 후 아래 주석 해제
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef5ff', 100: '#d9e8ff', 200: '#bcd7ff', 500: '#2563eb', 600: '#1d4fd7', 700: '#1b3fae', 900: '#14254f' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ul li + li { margin-top: .25rem; }
+  </style>
+
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "4대보험 사업자 부담금 계산기",
+    "url": "https://sajang-calc.salesfather.workers.dev/insurance.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://sajang-calc.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "4대보험 사업자 부담금 계산기", "item": "https://sajang-calc.salesfather.workers.dev/insurance.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "사업주가 4대보험을 근로자보다 더 많이 내는 이유는 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "국민연금, 건강보험, 장기요양보험, 고용보험(실업급여)은 근로자와 사업주가 같은 비율로 나눠 내지만, 고용보험의 고용안정·직업능력개발 부담금과 산재보험료는 사업주만 냅니다. 그래서 사업주 부담분이 근로자 부담분보다 업종에 따라 월급의 약 1~4%포인트 더 많습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "식대 같은 비과세 수당에도 4대보험료가 붙나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "4대보험료는 소득세법상 비과세 소득을 뺀 보수를 기준으로 계산합니다. 대표적으로 월 20만 원 이하의 식대는 비과세라 보험료 산정에서 빠집니다. 다만 실제로 식사를 제공하면서 식대를 따로 주는 경우 등은 비과세가 인정되지 않을 수 있으니 급여 구성을 정할 때 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "국민연금은 월급이 아무리 많아도 같은 비율로 내나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 국민연금은 기준소득월액의 상한액과 하한액이 있어 2026년 7월부터 2027년 6월까지는 월 659만 원을 넘는 부분에는 보험료가 붙지 않고, 41만 원보다 적으면 41만 원을 기준으로 계산합니다. 건강보험도 별도의 상한이 있지만 일반적인 소상공인 직원 급여 수준에서는 해당하지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "소규모 사업장이 받을 수 있는 보험료 지원이 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "근로자 10명 미만 사업장에서 일정 금액 미만의 월급을 받는 근로자를 새로 가입시키면 두루누리 사회보험료 지원사업을 통해 국민연금과 고용보험료의 일부를 지원받을 수 있습니다. 지원 대상 보수 기준과 지원율은 해마다 바뀌므로 근로복지공단 또는 국민연금공단에서 최신 기준을 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "산재보험료율은 어떻게 정해지나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "고용노동부가 매년 사업 종류별 산재보험료율을 고시하며, 여기에 모든 업종 공통인 출퇴근재해 요율이 더해집니다. 2026년 평균 산재보험료율은 전년과 같은 1.47%이고, 도소매·음식·숙박업처럼 사고 위험이 낮은 업종은 1% 미만, 건설업은 3%대입니다. 내 사업장의 정확한 요율은 근로복지공단 보험료 고지서나 토탈서비스에서 확인할 수 있습니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">₩</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">사장님 계산소</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="index.html#sales" class="hover:text-brand-600">매출·수수료</a>
+        <a href="index.html#labor" class="hover:text-brand-600">인건비·노무</a>
+        <a href="index.html#tax" class="hover:text-brand-600">세무·고정비</a>
+        <a href="about.html" class="hover:text-brand-600">소개</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden"></div>
+  </header>
+
+  <main class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <a href="index.html#labor" class="hover:text-slate-800">인건비·노무</a><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">4대보험 사업자 부담금 계산기</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">🛡️ 4대보험 사업자 부담금 계산기</h1>
+      <p class="mt-2 text-slate-600">직원 월급을 넣으면 2026년 요율로 근로자가 내는 보험료, 사장님이 추가로 내는 보험료, 그리고 실제 총 인건비를 계산합니다. 업종별 산재보험료율도 반영됩니다.</p>
+
+      <!-- ADSENSE_SLOT -->
+      <div class="ad-slot my-6" data-ad-position="top"></div>
+
+      <!-- ===== 계산기 ===== -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <!-- 입력 -->
+        <div class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="col-span-2 block"><span class="mb-1.5 block text-sm font-medium text-slate-700">직원 1명 월 급여 (세전 총액)</span>
+              <div class="relative"><input id="gross" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="2,500,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">비과세 수당</span>
+              <div class="relative"><input id="nontax" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="200,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div>
+              <span class="mt-1 block text-xs text-slate-400">식대 월 20만 원 이하 등</span></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">같은 조건 직원 수</span>
+              <div class="relative"><input id="count" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="1" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">명</span></div></label>
+          </div>
+
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">업종 (산재보험료율)</span>
+            <select id="industry" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"></select></label>
+          <label id="customWrap" class="hidden"><span class="mb-1.5 block text-sm font-medium text-slate-700">산재보험료율 직접 입력 (출퇴근재해 제외)</span>
+            <div class="relative"><input id="customRate" data-dec class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="decimal" value="0.8" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span></div></label>
+
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">사업장 규모 (고용안정·직업능력개발)</span>
+            <select id="size" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+              <option value="0.25">150명 미만 (0.25%)</option>
+              <option value="0.45">150명 이상 우선지원대상기업 (0.45%)</option>
+              <option value="0.65">150명 이상~1,000명 미만 (0.65%)</option>
+              <option value="0.85">1,000명 이상 (0.85%)</option>
+            </select></label>
+
+          <label class="flex items-start gap-2 text-sm text-slate-700">
+            <input id="wageClaim" type="checkbox" checked class="mt-0.5 h-5 w-5 accent-brand-600" />
+            <span>임금채권부담금 0.06% 포함 <span class="block text-xs text-slate-400">산재보험료와 함께 사업주가 내는 부담금</span></span>
+          </label>
+        </div>
+
+        <!-- 결과 -->
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-brand-900 p-5 text-white shadow-sm">
+            <p class="text-sm text-brand-200">사업주 부담 4대보험 (월, 1명)</p>
+            <p id="rEmployerBig" class="num mt-1 text-3xl font-bold">0원</p>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-white/10 p-3">
+                <p class="text-xs text-brand-200">사장님 총 인건비</p>
+                <p id="rTotal" class="num mt-0.5 text-lg font-bold">0원</p>
+              </div>
+              <div class="rounded-xl bg-white/10 p-3">
+                <p class="text-xs text-brand-200">직원 실수령액*</p>
+                <p id="rNet" class="num mt-0.5 text-lg font-bold">0원</p>
+              </div>
+            </div>
+            <p class="mt-2 text-[11px] text-brand-200">* 소득세·지방소득세 공제 전 금액</p>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <h2 class="px-5 pt-5 font-semibold text-slate-900">항목별 부담액 (월, 1명)</h2>
+            <p id="baseInfo" class="px-5 pt-1 text-xs text-slate-500"></p>
+            <div class="overflow-x-auto p-3">
+              <table class="num w-full whitespace-nowrap text-sm">
+                <thead><tr class="text-left text-xs text-slate-500">
+                  <th class="px-1.5 py-2 font-medium">보험</th><th class="px-1.5 py-2 text-right font-medium">근로자</th><th class="px-1.5 py-2 text-right font-medium">사업주</th><th class="hidden px-1.5 py-2 text-right font-medium sm:table-cell">합계</th>
+                </tr></thead>
+                <tbody id="itemRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="multiBox" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 id="multiTitle" class="mb-1 font-semibold text-slate-900">연간 기준</h2>
+            <div id="multiRows"></div>
+          </div>
+
+          <!-- ADSENSE_SLOT -->
+          <div class="ad-slot my-6" data-ad-position="result-bottom"></div>
+        </div>
+      </div>
+
+      <!-- ===== 실무 가이드 ===== -->
+      <article class="guide mt-12 space-y-8 text-[15px] leading-7 text-slate-700">
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">4대보험 사업주 부담금, 이렇게 계산합니다</h2>
+          <div class="space-y-3">
+            <p>직원을 고용하면 사장님은 월급 외에 4대보험료의 사업주 몫을 따로 냅니다. 보험료는 월급에서 <strong>비과세 수당을 뺀 보수월액</strong>에 보험별 요율을 곱해 계산하며, 근로자 몫은 월급에서 공제하고 사업주 몫은 사장님이 추가로 부담합니다. 2026년 요율은 다음과 같습니다.</p>
+            <div class="overflow-x-auto">
+              <table class="num w-full border-collapse text-sm">
+                <thead><tr class="bg-slate-100"><th class="border border-slate-200 px-3 py-2 text-left">보험</th><th class="border border-slate-200 px-3 py-2 text-right">근로자</th><th class="border border-slate-200 px-3 py-2 text-right">사업주</th></tr></thead>
+                <tbody>
+                  <tr><td class="border border-slate-200 px-3 py-2">국민연금 (전체 9.5%)</td><td class="border border-slate-200 px-3 py-2 text-right">4.75%</td><td class="border border-slate-200 px-3 py-2 text-right">4.75%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-2">건강보험 (전체 7.19%)</td><td class="border border-slate-200 px-3 py-2 text-right">3.595%</td><td class="border border-slate-200 px-3 py-2 text-right">3.595%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-2">장기요양보험</td><td class="border border-slate-200 px-3 py-2 text-right" colspan="2">각자 건강보험료 × 13.14%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-2">고용보험 실업급여</td><td class="border border-slate-200 px-3 py-2 text-right">0.9%</td><td class="border border-slate-200 px-3 py-2 text-right">0.9%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-2">고용안정·직업능력개발</td><td class="border border-slate-200 px-3 py-2 text-right">-</td><td class="border border-slate-200 px-3 py-2 text-right">0.25~0.85%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-2">산재보험 (업종별 + 출퇴근재해 0.06%)</td><td class="border border-slate-200 px-3 py-2 text-right">-</td><td class="border border-slate-200 px-3 py-2 text-right">업종별</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
+              보수월액 = 월 급여 − 비과세 수당<br />
+              사업주 부담 = 국민연금 + 건강보험 + 장기요양 + 고용보험(0.9% + 고용안정) + 산재보험 + 임금채권부담금<br />
+              <strong>사장님 총 인건비 = 월 급여 + 사업주 부담 4대보험</strong>
+            </div>
+            <p>국민연금은 기준소득월액 상·하한이 있어 2026년 7월부터는 41만 원~659만 원 범위 안에서만 보험료가 계산됩니다. 각 보험료는 10원 미만을 버리고 계산하며, 실제 고지액은 신고한 보수월액과 연말 정산 결과에 따라 조금씩 달라질 수 있습니다.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">실제 매장 예시</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 1) 음식점 주방 정직원</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>월급 250만 원 (식대 20만 원 비과세 포함), 도소매·음식·숙박업, 150명 미만</p>
+                <ul>
+                  <li>보수월액: 2,500,000 − 200,000 = 2,300,000원</li>
+                  <li>근로자 부담: 연금 109,250 + 건강 82,680 + 장기요양 10,860 + 고용 20,700 = <strong>223,490원</strong></li>
+                  <li>사업주 부담: 연금 109,250 + 건강 82,680 + 장기요양 10,860 + 고용 26,450 + 산재 19,780 + 임금채권 1,380 = <strong>250,400원</strong></li>
+                  <li>사장님 총 인건비: <strong>월 2,750,400원 (연 약 3,300만 원)</strong></li>
+                </ul>
+                <p>월급만 보면 250만 원이지만 실제 비용은 약 10% 더 들어갑니다. 여기에 퇴직금 적립분(월급의 약 1/12)까지 고려하면 월 약 296만 원으로 잡는 것이 안전합니다.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 2) 편의점 주 25시간 알바</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>시급 10,320원, 주휴 포함 월 130시간 → 월급 1,341,600원, 비과세 없음</p>
+                <ul>
+                  <li>근로자 부담: 63,720 + 48,230 + 6,330 + 12,070 = 130,350원</li>
+                  <li>사업주 부담: 63,720 + 48,230 + 6,330 + 15,420 + 산재 11,530 + 임금채권 800 = <strong>146,030원</strong></li>
+                  <li>사장님 총 인건비: <strong>월 1,487,630원</strong></li>
+                </ul>
+                <p>주 15시간 이상(월 60시간 이상) 근무하는 알바는 4대보험 가입 대상입니다. 근무시간별 급여는 <a href="juhyu.html" class="text-brand-600 underline">주휴수당 계산기</a>에서 먼저 확인한 뒤 이 계산기에 넣어 보세요.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">사장님이 꼭 챙길 포인트</h2>
+          <ul>
+            <li><strong>취득 신고 기한:</strong> 직원을 채용하면 다음 달 15일까지 4대사회보험 정보연계센터에서 자격취득 신고를 해야 합니다. 늦으면 과태료와 소급 보험료가 발생할 수 있습니다.</li>
+            <li><strong>비과세 수당 설계:</strong> 식대 등 비과세 수당은 보험료 산정에서 빠지지만, 요건에 맞지 않으면 인정되지 않습니다. 근로계약서에 항목을 명확히 적어 두세요.</li>
+            <li><strong>지원 제도:</strong> 10인 미만 사업장은 두루누리 사회보험료 지원으로 국민연금·고용보험료 일부를 지원받을 수 있습니다.</li>
+            <li><strong>손익 계획에 반영:</strong> 인건비는 대표적인 고정비입니다. 총 인건비를 <a href="bep.html" class="text-brand-600 underline">손익분기점 계산기</a>의 고정비에 넣어 필요한 매출을 확인하세요.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 사업주가 4대보험을 근로자보다 더 많이 내는 이유는 무엇인가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">국민연금, 건강보험, 장기요양보험, 고용보험(실업급여)은 근로자와 사업주가 같은 비율로 나눠 내지만, 고용보험의 고용안정·직업능력개발 부담금과 산재보험료는 사업주만 냅니다. 그래서 사업주 부담분이 근로자 부담분보다 업종에 따라 월급의 약 1~4%포인트 더 많습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 식대 같은 비과세 수당에도 4대보험료가 붙나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">4대보험료는 소득세법상 비과세 소득을 뺀 보수를 기준으로 계산합니다. 대표적으로 월 20만 원 이하의 식대는 비과세라 보험료 산정에서 빠집니다. 다만 실제로 식사를 제공하면서 식대를 따로 주는 경우 등은 비과세가 인정되지 않을 수 있으니 급여 구성을 정할 때 확인하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 국민연금은 월급이 아무리 많아도 같은 비율로 내나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">아닙니다. 국민연금은 기준소득월액의 상한액과 하한액이 있어 2026년 7월부터 2027년 6월까지는 월 659만 원을 넘는 부분에는 보험료가 붙지 않고, 41만 원보다 적으면 41만 원을 기준으로 계산합니다. 건강보험도 별도의 상한이 있지만 일반적인 소상공인 직원 급여 수준에서는 해당하지 않습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 소규모 사업장이 받을 수 있는 보험료 지원이 있나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">근로자 10명 미만 사업장에서 일정 금액 미만의 월급을 받는 근로자를 새로 가입시키면 두루누리 사회보험료 지원사업을 통해 국민연금과 고용보험료의 일부를 지원받을 수 있습니다. 지원 대상 보수 기준과 지원율은 해마다 바뀌므로 근로복지공단 또는 국민연금공단에서 최신 기준을 확인하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 산재보험료율은 어떻게 정해지나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">고용노동부가 매년 사업 종류별 산재보험료율을 고시하며, 여기에 모든 업종 공통인 출퇴근재해 요율이 더해집니다. 2026년 평균 산재보험료율은 전년과 같은 1.47%이고, 도소매·음식·숙박업처럼 사고 위험이 낮은 업종은 1% 미만, 건설업은 3%대입니다. 내 사업장의 정확한 요율은 근로복지공단 보험료 고지서나 토탈서비스에서 확인할 수 있습니다.</p></details>
+          </div>
+        </section>
+
+        <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong class="mb-1 block">참고용 고지</strong>
+          이 계산기는 2026년 4대보험 요율과 고용노동부 고시 기준 주요 업종 산재보험료율을 바탕으로 한 참고용 추정치입니다. 실제 보험료는 신고한 보수월액, 상·하한액, 연말 정산, 두루누리 등 지원 여부, 사업장의 개별실적요율에 따라 달라질 수 있습니다. 정확한 금액은 4대사회보험 정보연계센터, 국민연금공단, 국민건강보험공단, 근로복지공단에서 확인하시기 바랍니다.
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-6 md:flex-row md:justify-between">
+        <div>
+          <p class="font-bold text-slate-800">사장님 계산소</p>
+          <p class="mt-1">소상공인·자영업자를 위한 무료 실무 계산기</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="about.html" class="hover:text-slate-800">사이트 소개</a>
+          <a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a>
+          <a href="terms.html" class="hover:text-slate-800">이용약관</a>
+          <a href="contact.html" class="hover:text-slate-800">문의</a>
+        </nav>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-400">본 사이트의 계산 결과는 입력값과 공개된 기준을 바탕으로 한 참고용 추정치이며, 법적·세무적 효력이 없습니다. 정확한 금액은 관할 기관, 세무사·노무사 등 전문가와 확인하시기 바랍니다.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> 사장님 계산소. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== 공통: 모바일 메뉴 ===== */
+    const CATEGORIES = [
+      { id: 'sales', name: '매출·수수료' }, { id: 'labor', name: '인건비·노무' }, { id: 'tax', name: '세무·고정비' },
+    ];
+    const TOOLS = [
+      ['delivery-fee.html', 'sales', '🛵', '배달앱 수수료·실수령액 계산기'],
+      ['card-fee.html', 'sales', '💳', '카드 수수료 계산기'],
+      ['food-cost.html', 'sales', '🍲', '음식점 원가율·마진율 계산기'],
+      ['bep.html', 'sales', '📈', '매장 손익분기점(BEP) 계산기'],
+      ['juhyu.html', 'labor', '🧑‍🍳', '알바 주휴수당·실수령액 계산기'],
+      ['insurance.html', 'labor', '🛡️', '4대보험 사업자 부담금 계산기'],
+      ['severance.html', 'labor', '💼', '퇴직금 예상 계산기'],
+      ['annual-leave.html', 'labor', '🗓️', '연차수당 계산기'],
+      ['vat.html', 'tax', '🧾', '부가가치세 예상 계산기'],
+      ['rent-ratio.html', 'tax', '🏪', '매출 대비 임대료 비중 계산기'],
+    ];
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      menu.innerHTML = `<div class="mx-auto max-w-5xl space-y-5 px-4 py-4">${CATEGORIES.map((c) => `
+        <div><p class="mb-2 text-xs font-semibold tracking-wide text-slate-400">${c.name}</p><ul class="space-y-1">
+        ${TOOLS.filter((t) => t[1] === c.id).map((t) => `<li><a href="${t[0]}" class="block rounded-lg px-3 py-2 text-[15px] text-slate-800 hover:bg-brand-50">${t[2]} ${t[3]}</a></li>`).join('')}
+        </ul></div>`).join('')}
+        <div class="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600"><a href="about.html">사이트 소개</a><a href="contact.html">문의</a></div></div>`;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    /* ===== 2026년 요율 (매년 1월·7월 갱신 시 여기만 수정) ===== */
+    const R = {
+      pension: 0.0475, pensionMin: 410000, pensionMax: 6590000, // 국민연금 기준소득월액 상·하한 (2026.7~2027.6)
+      health: 0.03595, careOfHealth: 0.1314,
+      employment: 0.009,
+      commute: 0.0006,   // 출퇴근재해 요율 (전 업종 공통)
+      wageClaim: 0.0006, // 임금채권부담금
+    };
+    // 주요 업종 산재보험료율 (사업종류별 요율, 출퇴근재해 별도)
+    const INDUSTRIES = [
+      { label: '도소매·음식·숙박업 (식당·카페·편의점·소매점)', rate: 0.8 },
+      { label: '전문·보건·교육·여가 서비스업 (학원·미용·병원 등)', rate: 0.6 },
+      { label: '기계기구·금속 제조업', rate: 1.3 },
+      { label: '건설업', rate: 3.5 },
+      { label: '직접 입력', rate: null },
+    ];
+
+    /* ===== 유틸 ===== */
+    const $ = (id) => document.getElementById(id);
+    const won = (n) => `${Math.round(Number.isFinite(n) ? n : 0).toLocaleString('ko-KR')}원`;
+    const toNum = (s) => { const n = Number(String(s).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+    const val = (id) => toNum($(id).value);
+    const floor10 = (n) => Math.floor(n / 10 + 1e-9) * 10; // 10원 미만 절사 (부동소수점 오차 보정)
+    const row = (label, value, opt = {}) => `
+      <div class="flex items-baseline justify-between gap-3 py-2 ${opt.strong ? 'border-t border-slate-200 pt-3' : ''}">
+        <span class="${opt.strong ? 'font-semibold text-slate-900' : 'text-slate-600'}">${label}${opt.sub ? `<span class="ml-1 text-xs text-slate-400">${opt.sub}</span>` : ''}</span>
+        <span class="num shrink-0 ${opt.strong ? 'text-lg font-bold text-brand-700' : 'text-slate-900'}">${value}</span>
+      </div>`;
+
+    $('industry').innerHTML = INDUSTRIES.map((x, i) => `<option value="${i}">${x.label}${x.rate != null ? ` · ${x.rate}%` : ''}</option>`).join('');
+
+    /* ===== 계산 ===== */
+    function update() {
+      const gross = val('gross'), nontax = Math.min(val('nontax'), gross), count = Math.max(val('count'), 1);
+      const ind = INDUSTRIES[Number($('industry').value)];
+      $('customWrap').classList.toggle('hidden', ind.rate != null);
+      const indRate = (ind.rate != null ? ind.rate : val('customRate')) / 100;
+      const stab = Number($('size').value) / 100;
+
+      const base = gross - nontax;
+      const pBase = base > 0 ? Math.min(Math.max(base, R.pensionMin), R.pensionMax) : 0;
+      const pension = floor10(pBase * R.pension);
+      const health = floor10(base * R.health);
+      const care = floor10(health * R.careOfHealth);
+      const empW = floor10(base * R.employment);
+      const empE = floor10(base * (R.employment + stab));
+      const accident = floor10(base * (indRate + R.commute));
+      const claim = $('wageClaim').checked ? floor10(base * R.wageClaim) : 0;
+
+      const worker = pension + health + care + empW;
+      const employer = pension + health + care + empE + accident + claim;
+      const total = gross + employer;
+
+      $('rEmployerBig').textContent = won(employer);
+      $('rTotal').textContent = won(total);
+      $('rNet').textContent = won(gross - worker);
+      $('baseInfo').textContent = `보수월액 ${won(base)}${pBase !== base && base > 0 ? ` · 국민연금 기준소득월액 ${won(pBase)} 적용` : ''}`;
+
+      const items = [
+        ['국민연금', pension, pension],
+        ['건강보험', health, health],
+        ['장기요양보험', care, care],
+        [`고용보험 <span class="text-[11px] text-slate-400">(사업주 +${(stab * 100).toFixed(2)}%)</span>`, empW, empE],
+        [`산재보험 <span class="text-[11px] text-slate-400">(${((indRate + R.commute) * 100).toFixed(2)}%)</span>`, 0, accident],
+      ];
+      if (claim) items.push(['임금채권부담금', 0, claim]);
+      $('itemRows').innerHTML = items.map(([n, w, e]) => `
+        <tr class="border-t border-slate-100 text-slate-700"><td class="px-1.5 py-2">${n}</td>
+        <td class="px-1.5 py-2 text-right">${w ? won(w) : '-'}</td><td class="px-1.5 py-2 text-right">${won(e)}</td><td class="hidden px-1.5 py-2 text-right sm:table-cell">${won(w + e)}</td></tr>`).join('')
+        + `<tr class="border-t-2 border-slate-200 font-semibold text-brand-700"><td class="px-1.5 py-2">합계</td>
+        <td class="px-1.5 py-2 text-right">${won(worker)}</td><td class="px-1.5 py-2 text-right">${won(employer)}</td><td class="hidden px-1.5 py-2 text-right sm:table-cell">${won(worker + employer)}</td></tr>`;
+
+      $('multiTitle').textContent = count > 1 ? `직원 ${count}명 기준` : '연간 기준 (1명)';
+      $('multiRows').innerHTML = (count > 1
+          ? row('월 급여 합계', won(gross * count)) + row('월 사업주 부담 4대보험', won(employer * count)) + row('월 총 인건비', won(total * count), { strong: true })
+          : '')
+        + row('연 사업주 부담 4대보험', won(employer * 12 * count))
+        + row('연 총 인건비', won(total * 12 * count), { strong: count === 1 })
+        + row('참고: 퇴직금 적립분 포함 시 (월)', won((total + gross / 12) * count), { sub: '(월급 ÷ 12 추가)' });
+    }
+
+    /* ===== 입력 처리 ===== */
+    document.querySelectorAll('input[data-num], input[data-dec]').forEach((el) => {
+      el.addEventListener('focus', () => el.select());
+      el.addEventListener('input', () => {
+        if (el.hasAttribute('data-num')) {
+          const raw = el.value.replace(/[^0-9]/g, '');
+          el.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+        } else {
+          el.value = el.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        }
+        update();
+      });
+    });
+    ['industry', 'size', 'wageClaim'].forEach((id) => $(id).addEventListener('change', update));
+    update();
+  </script>
+</body>
+</html>

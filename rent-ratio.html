@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>매출 대비 임대료 비중 계산기 (적정 월세·목표 매출 역산) | 사장님 계산소</title>
+  <meta name="description" content="월세와 관리비, 월 매출을 넣으면 매출 대비 임대료 비중(%)을 계산하고 양호·주의·위험 구간을 진단합니다. 적정 비중을 맞추기 위한 목표 월 매출과 하루 매출, 현재 매출에 맞는 적정 월세까지 역산합니다." />
+  <meta name="keywords" content="임대료 비중 계산기, 매출 대비 월세, 적정 월세, 상가 임대료 비율, 월세 매출 비율, 임대료 적정선, 창업 상가 월세" />
+  <link rel="canonical" href="https://sajang-calc.salesfather.workers.dev/rent-ratio.html" />
+  <meta name="theme-color" content="#1d4fd7" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="사장님 계산소" />
+  <meta property="og:title" content="매출 대비 임대료 비중 계산기 (적정 월세 진단)" />
+  <meta property="og:description" content="우리 가게 월세, 매출의 몇 %일까? 적정선 진단과 목표 매출 역산까지 한 번에." />
+  <meta property="og:url" content="https://sajang-calc.salesfather.workers.dev/rent-ratio.html" />
+  <meta property="og:image" content="https://sajang-calc.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 애드센스 승인 후 아래 주석 해제
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef5ff', 100: '#d9e8ff', 200: '#bcd7ff', 500: '#2563eb', 600: '#1d4fd7', 700: '#1b3fae', 900: '#14254f' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ul li + li { margin-top: .25rem; }
+  </style>
+
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "매출 대비 임대료 비중 계산기",
+    "url": "https://sajang-calc.salesfather.workers.dev/rent-ratio.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://sajang-calc.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "매출 대비 임대료 비중 계산기", "item": "https://sajang-calc.salesfather.workers.dev/rent-ratio.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "매출 대비 임대료는 몇 %가 적정한가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "업계에서는 흔히 월 매출의 10% 안팎을 적정선으로 봅니다. 7~10%면 양호, 10~15%면 원가와 인건비를 빠듯하게 관리해야 하는 주의 구간, 15%를 넘으면 매출이 조금만 줄어도 적자가 나기 쉬운 위험 구간으로 봅니다. 다만 객단가와 원가율이 높은 업종은 더 낮은 비중이, 마진이 큰 업종은 조금 높은 비중도 감당할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "관리비도 임대료에 포함해서 계산해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "포함하는 것을 권합니다. 관리비는 매출과 관계없이 매달 고정으로 나가는 점포 비용이라, 월세만 보면 실제 부담을 과소평가하게 됩니다. 공용 관리비, 주차비, 정화조·청소비처럼 점포를 쓰기 위해 매달 내는 비용은 모두 더해서 보는 것이 정확합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "월세 부가세는 비중 계산에 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "일반과세자라면 임대인에게 받은 세금계산서의 부가세를 매입세액으로 공제받으므로 실제 부담은 부가세를 뺀 금액입니다. 이때는 매출도 부가세를 뺀 공급가액으로 비교해야 정확합니다. 간이과세자나 면세사업자는 임대료 부가세를 거의 돌려받지 못하므로 부가세를 포함한 금액으로 비교합니다. 계산기는 과세유형을 고르면 이 기준을 자동으로 맞춥니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "임대료 비중이 너무 높으면 어떻게 해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "먼저 목표 매출을 현실적으로 달성할 수 있는지 하루 손님 수로 바꿔 확인하세요. 어렵다면 계약 갱신 시점에 임대료 협상, 영업시간 확대나 배달·포장 채널 추가로 같은 공간의 매출 늘리기, 공간 일부 전대(임대인 동의 필요)나 공유 운영 같은 방법을 검토할 수 있습니다. 상가건물 임대차보호법상 갱신 시 차임 증액은 연 5% 이내로 제한됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "창업 전 상가를 고를 때 어떻게 활용하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "후보 점포의 월세와 관리비를 넣고 목표 비중 10%에 필요한 월 매출과 하루 매출을 확인하세요. 그 하루 매출을 예상 객단가로 나누면 필요한 하루 손님 수가 나오는데, 이 숫자가 좌석 수·회전율·상권 유동인구로 감당할 수 있는 수준인지 따져 보면 과도한 임대료 점포를 미리 걸러낼 수 있습니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">₩</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">사장님 계산소</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="index.html#sales" class="hover:text-brand-600">매출·수수료</a>
+        <a href="index.html#labor" class="hover:text-brand-600">인건비·노무</a>
+        <a href="index.html#tax" class="hover:text-brand-600">세무·고정비</a>
+        <a href="about.html" class="hover:text-brand-600">소개</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden"></div>
+  </header>
+
+  <main class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <a href="index.html#tax" class="hover:text-slate-800">세무·고정비</a><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">매출 대비 임대료 비중 계산기</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">🏪 매출 대비 임대료 비중 계산기</h1>
+      <p class="mt-2 text-slate-600">월세와 관리비, 월 매출을 넣으면 임대료가 매출의 몇 %인지 계산하고 적정선을 진단합니다. 목표 비중에 맞는 월 매출과, 지금 매출로 감당할 수 있는 적정 월세도 함께 계산합니다.</p>
+
+      <!-- ADSENSE_SLOT -->
+      <div class="ad-slot my-6" data-ad-position="top"></div>
+
+      <!-- ===== 계산기 ===== -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <!-- 입력 -->
+        <div class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월세</span>
+              <div class="relative"><input id="rent" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="2,000,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">관리비</span>
+              <div class="relative"><input id="fee" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="300,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+          </div>
+
+          <div>
+            <span class="mb-1.5 block text-sm font-medium text-slate-700">입력한 월세·관리비는</span>
+            <div id="rentVatBtns" class="grid grid-cols-2 gap-2">
+              <button type="button" data-v="excl" class="h-11 rounded-xl border text-sm font-semibold">부가세 별도 금액</button>
+              <button type="button" data-v="incl" class="h-11 rounded-xl border text-sm font-semibold">부가세 포함 금액</button>
+            </div>
+            <p class="mt-1 text-xs text-slate-400">계약서에 ‘부가세 별도’라고 적혀 있으면 별도를 고르세요.</p>
+          </div>
+
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 매출 (부가세 포함, 전체 매출)</span>
+            <div class="relative"><input id="sales" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="22,000,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div>
+            <span class="mt-1 block text-xs text-slate-400">카드·현금·배달앱 매출 합계 (포스·카드 단말기 기준)</span></label>
+
+          <div>
+            <span class="mb-1.5 block text-sm font-medium text-slate-700">사업자 과세유형</span>
+            <div id="taxBtns" class="grid grid-cols-2 gap-2">
+              <button type="button" data-t="general" class="h-11 rounded-xl border text-sm font-semibold">일반과세자</button>
+              <button type="button" data-t="simple" class="h-11 rounded-xl border text-sm font-semibold">간이·면세</button>
+            </div>
+            <p id="taxDesc" class="mt-1 text-xs text-slate-400"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="col-span-2">
+              <div class="mb-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-medium text-slate-700">목표 임대료 비중</span>
+                <span class="num text-lg font-bold text-brand-700"><span id="targetLabel">10</span>%</span>
+              </div>
+              <input id="target" type="range" min="5" max="20" step="0.5" value="10" class="w-full accent-brand-600" aria-label="목표 임대료 비중" />
+            </div>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 영업일수</span>
+              <div class="relative"><input id="days" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="26" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">일</span></div></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">객단가 (선택)</span>
+              <div class="relative"><input id="ticket" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="7,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+          </div>
+        </div>
+
+        <!-- 결과 -->
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-brand-900 p-5 text-white shadow-sm">
+            <div class="flex items-center gap-2">
+              <p class="text-sm text-brand-200">매출 대비 임대료 비중</p>
+              <span id="rGrade" class="rounded-full px-2.5 py-0.5 text-xs font-semibold"></span>
+            </div>
+            <p id="rRatioBig" class="num mt-1 text-3xl font-bold">0%</p>
+            <!-- 구간 게이지 -->
+            <div class="relative mt-4">
+              <div class="flex h-2.5 overflow-hidden rounded-full">
+                <div class="bg-sky-300" style="width:35%"></div><div class="bg-emerald-400" style="width:15%"></div><div class="bg-amber-300" style="width:25%"></div><div class="bg-rose-400" style="width:25%"></div>
+              </div>
+              <div id="rMarker" class="absolute -top-1 h-4.5 w-1 -translate-x-1/2 rounded bg-white shadow" style="left:0%;height:18px"></div>
+              <div class="relative mt-1.5 h-4 text-[10px] text-brand-200">
+                <span class="absolute -translate-x-1/2" style="left:35%">7%</span><span class="absolute -translate-x-1/2" style="left:50%">10%</span><span class="absolute -translate-x-1/2" style="left:75%">15%</span><span class="absolute right-0">20%+</span>
+              </div>
+            </div>
+            <p id="rSub" class="mt-2 text-sm text-brand-100"></p>
+          </div>
+
+          <p id="verdict" class="rounded-xl p-4 text-sm leading-6"></p>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="mb-1 font-semibold text-slate-900">계산 내역</h2>
+            <div id="detailRows"></div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 id="targetTitle" class="mb-1 font-semibold text-slate-900">목표 비중 맞추기</h2>
+            <div id="targetRows"></div>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <h2 class="px-5 pt-5 font-semibold text-slate-900">비중별 필요 매출</h2>
+            <div class="overflow-x-auto p-3">
+              <table class="num w-full whitespace-nowrap text-sm">
+                <thead><tr class="text-left text-xs text-slate-500">
+                  <th class="px-1.5 py-2 font-medium">비중</th><th class="px-1.5 py-2 text-right font-medium">필요 월 매출</th><th class="px-1.5 py-2 text-right font-medium">하루 매출</th><th class="px-1.5 py-2 text-right font-medium">적정 월세*</th>
+                </tr></thead>
+                <tbody id="ratioTable"></tbody>
+              </table>
+            </div>
+            <p class="px-5 pb-4 text-xs text-slate-400">* 현재 매출 기준으로 감당 가능한 월세+관리비 (입력한 부가세 기준과 같은 기준)</p>
+          </div>
+
+          <!-- ADSENSE_SLOT -->
+          <div class="ad-slot my-6" data-ad-position="result-bottom"></div>
+        </div>
+      </div>
+
+      <!-- ===== 실무 가이드 ===== -->
+      <article class="guide mt-12 space-y-8 text-[15px] leading-7 text-slate-700">
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">매출 대비 임대료 비중, 이렇게 계산합니다</h2>
+          <div class="space-y-3">
+            <p>임대료 비중은 <strong>한 달 매출 중 점포 비용(월세+관리비)이 차지하는 비율</strong>입니다. 원가·인건비와 함께 매장 수익을 좌우하는 3대 비용 중 하나로, 매출과 관계없이 매달 고정으로 나가기 때문에 비중이 높을수록 매출이 조금만 줄어도 바로 적자로 이어집니다.</p>
+            <div class="rounded-xl bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
+              월 임대료 = 월세 + 관리비<br />
+              임대료 비중 = 월 임대료 ÷ 월 매출 × 100<br />
+              ※ 일반과세자: 부가세를 뺀 임대료 ÷ 부가세를 뺀 매출(÷1.1)<br />
+              ※ 간이·면세: 부가세를 포함한 임대료 ÷ 부가세 포함 매출<br />
+              <strong>목표 월 매출 = 월 임대료 ÷ 목표 비중</strong> · 적정 월세 = 현재 매출 × 목표 비중
+            </div>
+            <p>업계에서는 흔히 매출 대비 임대료 비중을 아래처럼 나눠 봅니다. 이 기준은 법이나 공식 통계가 아닌 실무에서 통용되는 경험칙이므로, 업종의 원가율과 인건비 구조와 함께 판단해야 합니다.</p>
+            <ul>
+              <li><strong>7% 미만 – 매우 양호:</strong> 임대료 부담이 작아 원가·인건비 투자 여력이 큽니다.</li>
+              <li><strong>7~10% – 양호:</strong> 대부분 업종에서 무리 없이 운영 가능한 적정 구간입니다.</li>
+              <li><strong>10~15% – 주의:</strong> 원가율과 인건비를 빠듯하게 관리해야 이익이 남습니다.</li>
+              <li><strong>15% 초과 – 위험:</strong> 매출이 10~20%만 줄어도 적자가 나기 쉬워 대책이 필요합니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">실제 매장 예시</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 1) 역세권 카페 (일반과세자)</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>월세 200만 원 + 관리비 30만 원 (부가세 별도), 월 매출 2,200만 원 (부가세 포함), 월 26일 영업</p>
+                <ul>
+                  <li>매출 공급가액: 2,200만 ÷ 1.1 = 2,000만 원</li>
+                  <li>임대료 비중: 230만 ÷ 2,000만 = <strong>11.5% (주의)</strong></li>
+                  <li>10%로 맞추려면 공급가액 2,300만 원 → 부가세 포함 <strong>월 2,530만 원</strong> (+330만 원)</li>
+                  <li>하루 매출 약 973,077원, 객단가 7,000원이면 하루 약 140명</li>
+                </ul>
+                <p>지금 매출로 10%를 맞추려면 월 임대료가 200만 원(관리비 포함) 이하여야 합니다. 갱신 협상이나 오후 디저트 매출 확대로 차이를 메울 계획을 세우세요.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 2) 1층 분식집 (간이과세자)</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>월세 150만 원 + 관리비 15만 원 (부가세 포함), 월 매출 900만 원</p>
+                <ul>
+                  <li>임대료 비중: 165만 ÷ 900만 ≈ <strong>18.3% (위험)</strong></li>
+                  <li>15%로 낮추려면 월 매출 1,100만 원, 10%면 <strong>월 1,650만 원</strong> 필요</li>
+                  <li>현재 매출 기준 적정 월 임대료(10%): 90만 원</li>
+                </ul>
+                <p>간이과세자는 임대료 부가세를 거의 돌려받지 못해 부가세 포함 금액이 그대로 부담이 됩니다. 이 구간이 계속되면 배달·포장 매출을 더해 같은 공간의 매출을 키우거나, 계약 만료 전에 이전·협상을 검토하는 것이 안전합니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">임대료 부담을 줄이는 실무 팁</h2>
+          <ul>
+            <li><strong>계약 전 역산부터:</strong> 계약서에 서명하기 전에 목표 비중 10%에 필요한 하루 손님 수를 계산하고, 그 숫자를 상권 유동인구와 경쟁 매장으로 검증하세요.</li>
+            <li><strong>갱신 증액 상한:</strong> 상가건물 임대차보호법상 계약 갱신 시 차임·보증금 증액은 연 5% 이내로 제한됩니다. 환산보증금 기준을 넘는 상가는 적용 범위가 다를 수 있습니다.</li>
+            <li><strong>세금계산서 받기:</strong> 일반과세자는 임대인에게 세금계산서를 받아야 월세 부가세를 매입세액으로 공제받을 수 있습니다.</li>
+            <li><strong>전체 손익과 함께:</strong> 임대료는 대표적인 고정비입니다. <a href="bep.html" class="text-brand-600 underline">손익분기점 계산기</a>로 인건비·원가까지 합친 필요 매출을 확인하세요.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 매출 대비 임대료는 몇 %가 적정한가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">업계에서는 흔히 월 매출의 10% 안팎을 적정선으로 봅니다. 7~10%면 양호, 10~15%면 원가와 인건비를 빠듯하게 관리해야 하는 주의 구간, 15%를 넘으면 매출이 조금만 줄어도 적자가 나기 쉬운 위험 구간으로 봅니다. 다만 객단가와 원가율이 높은 업종은 더 낮은 비중이, 마진이 큰 업종은 조금 높은 비중도 감당할 수 있습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 관리비도 임대료에 포함해서 계산해야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">포함하는 것을 권합니다. 관리비는 매출과 관계없이 매달 고정으로 나가는 점포 비용이라, 월세만 보면 실제 부담을 과소평가하게 됩니다. 공용 관리비, 주차비, 정화조·청소비처럼 점포를 쓰기 위해 매달 내는 비용은 모두 더해서 보는 것이 정확합니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 월세 부가세는 비중 계산에 넣어야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">일반과세자라면 임대인에게 받은 세금계산서의 부가세를 매입세액으로 공제받으므로 실제 부담은 부가세를 뺀 금액입니다. 이때는 매출도 부가세를 뺀 공급가액으로 비교해야 정확합니다. 간이과세자나 면세사업자는 임대료 부가세를 거의 돌려받지 못하므로 부가세를 포함한 금액으로 비교합니다. 계산기는 과세유형을 고르면 이 기준을 자동으로 맞춥니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 임대료 비중이 너무 높으면 어떻게 해야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">먼저 목표 매출을 현실적으로 달성할 수 있는지 하루 손님 수로 바꿔 확인하세요. 어렵다면 계약 갱신 시점에 임대료 협상, 영업시간 확대나 배달·포장 채널 추가로 같은 공간의 매출 늘리기, 공간 일부 전대(임대인 동의 필요)나 공유 운영 같은 방법을 검토할 수 있습니다. 상가건물 임대차보호법상 갱신 시 차임 증액은 연 5% 이내로 제한됩니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 창업 전 상가를 고를 때 어떻게 활용하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">후보 점포의 월세와 관리비를 넣고 목표 비중 10%에 필요한 월 매출과 하루 매출을 확인하세요. 그 하루 매출을 예상 객단가로 나누면 필요한 하루 손님 수가 나오는데, 이 숫자가 좌석 수·회전율·상권 유동인구로 감당할 수 있는 수준인지 따져 보면 과도한 임대료 점포를 미리 걸러낼 수 있습니다.</p></details>
+          </div>
+        </section>
+
+        <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong class="mb-1 block">참고용 고지</strong>
+          이 계산기의 적정선(7%·10%·15%)은 법령이나 공식 통계가 아닌 업계에서 통용되는 경험적 기준이며, 업종·입지·객단가·원가율에 따라 적정 수준은 달라집니다. 보증금의 기회비용, 권리금, 인테리어 감가상각비는 반영하지 않았습니다. 임대차 계약·갱신과 관련한 판단은 상가건물 임대차보호법 상담 기관이나 전문가와 확인하시기 바랍니다.
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-6 md:flex-row md:justify-between">
+        <div>
+          <p class="font-bold text-slate-800">사장님 계산소</p>
+          <p class="mt-1">소상공인·자영업자를 위한 무료 실무 계산기</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="about.html" class="hover:text-slate-800">사이트 소개</a>
+          <a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a>
+          <a href="terms.html" class="hover:text-slate-800">이용약관</a>
+          <a href="contact.html" class="hover:text-slate-800">문의</a>
+        </nav>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-400">본 사이트의 계산 결과는 입력값과 공개된 기준을 바탕으로 한 참고용 추정치이며, 법적·세무적 효력이 없습니다. 정확한 금액은 관할 기관, 세무사·노무사 등 전문가와 확인하시기 바랍니다.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> 사장님 계산소. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== 공통: 모바일 메뉴 ===== */
+    const CATEGORIES = [
+      { id: 'sales', name: '매출·수수료' }, { id: 'labor', name: '인건비·노무' }, { id: 'tax', name: '세무·고정비' },
+    ];
+    const TOOLS = [
+      ['delivery-fee.html', 'sales', '🛵', '배달앱 수수료·실수령액 계산기'],
+      ['card-fee.html', 'sales', '💳', '카드 수수료 계산기'],
+      ['food-cost.html', 'sales', '🍲', '음식점 원가율·마진율 계산기'],
+      ['bep.html', 'sales', '📈', '매장 손익분기점(BEP) 계산기'],
+      ['juhyu.html', 'labor', '🧑‍🍳', '알바 주휴수당·실수령액 계산기'],
+      ['insurance.html', 'labor', '🛡️', '4대보험 사업자 부담금 계산기'],
+      ['severance.html', 'labor', '💼', '퇴직금 예상 계산기'],
+      ['annual-leave.html', 'labor', '🗓️', '연차수당 계산기'],
+      ['vat.html', 'tax', '🧾', '부가가치세 예상 계산기'],
+      ['rent-ratio.html', 'tax', '🏪', '매출 대비 임대료 비중 계산기'],
+    ];
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      menu.innerHTML = `<div class="mx-auto max-w-5xl space-y-5 px-4 py-4">${CATEGORIES.map((c) => `
+        <div><p class="mb-2 text-xs font-semibold tracking-wide text-slate-400">${c.name}</p><ul class="space-y-1">
+        ${TOOLS.filter((t) => t[1] === c.id).map((t) => `<li><a href="${t[0]}" class="block rounded-lg px-3 py-2 text-[15px] text-slate-800 hover:bg-brand-50">${t[2]} ${t[3]}</a></li>`).join('')}
+        </ul></div>`).join('')}
+        <div class="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600"><a href="about.html">사이트 소개</a><a href="contact.html">문의</a></div></div>`;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    /* ===== 유틸 ===== */
+    const $ = (id) => document.getElementById(id);
+    const won = (n) => `${Math.round(Number.isFinite(n) ? n : 0).toLocaleString('ko-KR')}원`;
+    const toNum = (s) => { const n = Number(String(s).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+    const val = (id) => toNum($(id).value);
+    const row = (label, value, opt = {}) => `
+      <div class="flex items-baseline justify-between gap-3 py-2 ${opt.strong ? 'border-t border-slate-200 pt-3' : ''}">
+        <span class="${opt.strong ? 'font-semibold text-slate-900' : 'text-slate-600'}">${label}${opt.sub ? `<span class="ml-1 text-xs text-slate-400">${opt.sub}</span>` : ''}</span>
+        <span class="num shrink-0 ${opt.strong ? 'text-lg font-bold text-brand-700' : opt.cls || 'text-slate-900'}">${value}</span>
+      </div>`;
+
+    /* ===== 진단 구간 (업계 경험칙) ===== */
+    const GRADES = [
+      { max: 7, name: '매우 양호', badge: 'bg-sky-300 text-sky-950', box: 'bg-sky-50 text-sky-900', msg: '임대료 부담이 작아 원가·인건비에 투자할 여력이 충분합니다.' },
+      { max: 10, name: '양호', badge: 'bg-emerald-400 text-emerald-950', box: 'bg-emerald-50 text-emerald-900', msg: '적정 구간입니다. 매출이 다소 흔들려도 버틸 수 있는 수준입니다.' },
+      { max: 15, name: '주의', badge: 'bg-amber-300 text-amber-950', box: 'bg-amber-50 text-amber-900', msg: '원가율과 인건비를 빠듯하게 관리해야 이익이 남는 구간입니다.' },
+      { max: Infinity, name: '위험', badge: 'bg-rose-400 text-rose-950', box: 'bg-rose-50 text-rose-900', msg: '매출이 조금만 줄어도 적자가 나기 쉽습니다. 매출 확대나 임대료 조정 대책이 필요합니다.' },
+    ];
+
+    /* ===== 계산 ===== */
+    let rentVat = 'excl', taxType = 'general';
+    function setBtns(sel, attr, cur) {
+      document.querySelectorAll(`${sel} button`).forEach((b) => {
+        const on = b.dataset[attr] === cur;
+        b.className = `h-11 rounded-xl border text-sm font-semibold transition ${on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-brand-300'}`;
+      });
+    }
+
+    function update() {
+      setBtns('#rentVatBtns', 'v', rentVat);
+      setBtns('#taxBtns', 't', taxType);
+      $('taxDesc').textContent = taxType === 'general'
+        ? '임대료 부가세를 공제받으므로 부가세를 뺀 금액끼리 비교합니다.'
+        : '임대료 부가세를 거의 돌려받지 못하므로 부가세를 포함한 금액끼리 비교합니다.';
+
+      const entered = val('rent') + val('fee');            // 입력 기준 월 임대료
+      const rentExcl = rentVat === 'excl' ? entered : entered / 1.1;
+      const rentIncl = rentVat === 'excl' ? entered * 1.1 : entered;
+      const salesIncl = val('sales');
+      const general = taxType === 'general';
+      const rentBase = general ? rentExcl : rentIncl;       // 비교에 쓰는 임대료
+      const salesBase = general ? salesIncl / 1.1 : salesIncl; // 비교에 쓰는 매출
+      const ratio = salesBase > 0 ? rentBase / salesBase * 100 : 0;
+      const g = GRADES.find((x) => ratio < x.max) || GRADES[3];
+      const target = Number($('target').value), days = Math.max(val('days'), 1), ticket = val('ticket');
+
+      // 목표 비중 역산 (결과는 부가세 포함 매출로 표시)
+      const needBase = rentBase / (target / 100);
+      const needSales = general ? needBase * 1.1 : needBase;
+      const needDaily = needSales / days;
+      const fairBase = salesBase * target / 100;            // 현재 매출로 감당 가능한 임대료 (비교 기준)
+      const toEntered = (base) => general ? (rentVat === 'excl' ? base : base * 1.1) : (rentVat === 'excl' ? base / 1.1 : base);
+
+      $('rRatioBig').textContent = salesBase > 0 ? `${ratio.toFixed(1)}%` : '-';
+      $('rGrade').textContent = salesBase > 0 ? g.name : '';
+      $('rGrade').className = `rounded-full px-2.5 py-0.5 text-xs font-semibold ${g.badge}`;
+      $('rMarker').style.left = `${Math.min(ratio / 20 * 100, 100)}%`;
+      $('rSub').innerHTML = `월 임대료 <strong class="text-white">${won(rentBase)}</strong> · 비교 매출 <strong class="text-white">${won(salesBase)}</strong> <span class="text-brand-200">(${general ? '부가세 제외' : '부가세 포함'})</span>`;
+
+      const v = $('verdict');
+      v.className = `rounded-xl p-4 text-sm leading-6 ${g.box}`;
+      v.innerHTML = salesBase > 0 ? `<b>${g.name}</b> — ${g.msg}` : '월 매출을 입력하세요.';
+
+      $('detailRows').innerHTML =
+        row('월세 + 관리비 (입력값)', won(entered), { sub: rentVat === 'excl' ? '(부가세 별도)' : '(부가세 포함)' })
+        + row('부가세 제외 임대료', won(rentExcl))
+        + row('부가세 포함 임대료', won(rentIncl))
+        + row(general ? '매출 공급가액 (÷1.1)' : '월 매출 (부가세 포함)', won(salesBase))
+        + row('임대료 비중', salesBase > 0 ? `${ratio.toFixed(1)}%` : '-', { strong: true })
+        + row('연간 임대료 부담', won(rentBase * 12), { sub: general ? '(부가세 제외)' : '(부가세 포함)' });
+
+      const diff = needSales - salesIncl;
+      $('targetTitle').textContent = `목표 비중 ${target}% 맞추기`;
+      $('targetRows').innerHTML =
+        row('필요 월 매출 (부가세 포함)', won(needSales), { strong: true })
+        + row('현재 매출 대비', diff > 0 ? `+${won(diff)} 필요` : `${won(-diff)} 여유`, { cls: diff > 0 ? 'text-rose-600' : 'text-emerald-700' })
+        + row(`하루 필요 매출 (${days}일)`, won(needDaily))
+        + (ticket > 0 ? row(`하루 필요 손님 (객단가 ${won(ticket)})`, `${Math.ceil(needDaily / ticket - 1e-9).toLocaleString('ko-KR')}명`) : '')
+        + row('현재 매출로 감당 가능한 임대료', won(toEntered(fairBase)), { sub: rentVat === 'excl' ? '(월세+관리비, 부가세 별도)' : '(월세+관리비, 부가세 포함)' });
+
+      $('ratioTable').innerHTML = [7, 10, 12, 15].map((r) => {
+        const ns = rentBase / (r / 100) * (general ? 1.1 : 1), on = Math.abs(r - target) < 1e-9;
+        return `<tr class="border-t border-slate-100 ${on ? 'bg-brand-50 font-semibold text-brand-700' : 'text-slate-700'}">
+          <td class="px-1.5 py-2">${r}%${on ? ' ✓' : ''}</td><td class="px-1.5 py-2 text-right">${won(ns)}</td>
+          <td class="px-1.5 py-2 text-right">${won(ns / days)}</td><td class="px-1.5 py-2 text-right">${won(toEntered(salesBase * r / 100))}</td></tr>`;
+      }).join('');
+      $('targetLabel').textContent = target;
+    }
+
+    /* ===== 입력 처리 ===== */
+    $('rentVatBtns').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) { rentVat = b.dataset.v; update(); } });
+    $('taxBtns').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) { taxType = b.dataset.t; update(); } });
+    document.querySelectorAll('input[data-num]').forEach((el) => {
+      el.addEventListener('focus', () => el.select());
+      el.addEventListener('input', () => {
+        const raw = el.value.replace(/[^0-9]/g, '');
+        el.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+        update();
+      });
+    });
+    $('target').addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>매장 손익분기점(BEP) 계산기 - 월·일 최소 매출과 손님 수 | 사장님 계산소</title>
+  <meta name="description" content="월세·인건비·공과금 등 고정비와 변동비율, 객단가를 넣으면 손익분기 매출액, 하루 최소 매출, 하루 최소 손님·주문 수를 계산합니다. 목표 순이익 달성 매출과 현재 매출의 안전한계율까지 확인하세요." />
+  <meta name="keywords" content="손익분기점 계산기, BEP 계산기, 손익분기 매출, 고정비 변동비, 공헌이익률, 일 최소 매출, 창업 손익 계산" />
+  <link rel="canonical" href="https://sajang-calc.salesfather.workers.dev/bep.html" />
+  <meta name="theme-color" content="#1d4fd7" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="사장님 계산소" />
+  <meta property="og:title" content="매장 손익분기점(BEP) 계산기 - 하루에 손님 몇 명이 와야 할까?" />
+  <meta property="og:description" content="고정비와 변동비율, 객단가만 넣으면 월·일 손익분기 매출과 하루 최소 손님 수를 계산합니다." />
+  <meta property="og:url" content="https://sajang-calc.salesfather.workers.dev/bep.html" />
+  <meta property="og:image" content="https://sajang-calc.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 애드센스 승인 후 아래 주석 해제
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef5ff', 100: '#d9e8ff', 200: '#bcd7ff', 500: '#2563eb', 600: '#1d4fd7', 700: '#1b3fae', 900: '#14254f' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ul li + li { margin-top: .25rem; }
+  </style>
+
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "매장 손익분기점(BEP) 계산기",
+    "url": "https://sajang-calc.salesfather.workers.dev/bep.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://sajang-calc.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "매장 손익분기점(BEP) 계산기", "item": "https://sajang-calc.salesfather.workers.dev/bep.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "고정비와 변동비는 어떻게 구분하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "매출이 0원이어도 매달 나가는 돈이 고정비입니다. 월세, 관리비, 정직원 급여, 4대보험, 대출이자, 통신비, 보험료, 정기 구독료가 여기에 해당합니다. 반대로 매출이 늘수록 함께 늘어나는 돈이 변동비로, 식재료비, 포장재, 카드·배달 수수료가 대표적입니다. 전기·가스처럼 둘 다에 걸친 비용은 기본료를 고정비로, 사용량 증가분을 변동비로 보면 됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "사장님 본인 인건비도 고정비에 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "넣는 것을 권합니다. 사장님 인건비를 빼고 계산한 손익분기점은 '가게가 적자는 아닌 수준'일 뿐, 사장님이 생활비를 가져갈 수 있는 수준이 아닙니다. 본인 인건비를 고정비에 넣거나 목표 월 순이익 칸에 입력해 실제로 필요한 매출을 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "변동비율은 보통 몇 %인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "업종마다 다르지만 일반 음식점은 식재료 원가율 30~35%에 카드 수수료와 소모품을 더해 35~45% 수준이 많고, 카페는 25~35%, 배달 비중이 높은 매장은 배달 수수료와 배달비 때문에 50%를 넘기도 합니다. 정확한 값은 최근 3개월 매입·수수료 합계를 같은 기간 공급가액 매출로 나눠 구하는 것이 좋습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "손익분기 매출을 넘으면 그만큼 다 이익인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 손익분기점을 넘은 매출에서도 변동비는 계속 나가므로, 초과 매출에 공헌이익률(1 − 변동비율)을 곱한 금액만 이익이 됩니다. 변동비율이 40%라면 손익분기 이후 매출 100만 원당 60만 원이 이익입니다. 또한 여기서 말하는 이익은 종합소득세 납부 전 금액입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "창업 전에 손익분기점을 어떻게 활용하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "후보 점포의 월세와 예상 인건비로 손익분기 하루 손님 수를 계산한 뒤, 실제로 그 상권에서 그만큼 손님을 받을 수 있는지 주변 매장의 피크 시간 회전 수와 비교해 보세요. 좌석 수와 영업시간으로 감당할 수 없는 손님 수가 나온다면 월세 협상이나 객단가 조정이 먼저 필요합니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">₩</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">사장님 계산소</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="index.html#sales" class="hover:text-brand-600">매출·수수료</a>
+        <a href="index.html#labor" class="hover:text-brand-600">인건비·노무</a>
+        <a href="index.html#tax" class="hover:text-brand-600">세무·고정비</a>
+        <a href="about.html" class="hover:text-brand-600">소개</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden"></div>
+  </header>
+
+  <main class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <a href="index.html#sales" class="hover:text-slate-800">매출·수수료</a><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">매장 손익분기점(BEP) 계산기</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">📈 매장 손익분기점(BEP) 계산기</h1>
+      <p class="mt-2 text-slate-600">월 고정비와 변동비율, 객단가를 넣으면 적자를 면하는 월 매출, 하루 최소 매출, 하루에 받아야 할 손님(주문) 수를 계산합니다.</p>
+
+      <!-- ADSENSE_SLOT -->
+      <div class="ad-slot my-6" data-ad-position="top"></div>
+
+      <!-- ===== 계산기 ===== -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <!-- 입력 -->
+        <div class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <span class="text-sm font-medium text-slate-700">월 고정비</span>
+              <button id="addFixed" type="button" class="rounded-lg px-2 py-1 text-sm font-semibold text-brand-600 hover:bg-brand-50">+ 항목 추가</button>
+            </div>
+            <div id="fixedList" class="space-y-2"></div>
+            <p class="mt-2 flex justify-between text-sm"><span class="text-slate-500">고정비 합계</span><b id="fixedSum" class="num text-slate-900">0원</b></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">변동비율</span>
+              <div class="relative"><input id="varRate" data-dec class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="decimal" value="40" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">%</span></div></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">객단가</span>
+              <div class="relative"><input id="ticket" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="10,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+            <p class="col-span-2 -mt-1 text-xs text-slate-400">인건비는 4대보험 사업주 부담분까지 포함하세요. 변동비율 = 식재료 원가율 + 카드·배달 수수료 + 포장·소모품 비율. 객단가는 손님 1명(주문 1건)당 평균 결제액.</p>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 영업일수</span>
+              <div class="relative"><input id="days" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="26" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">일</span></div></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">목표 월 순이익 (선택)</span>
+              <div class="relative"><input id="targetProfit" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="3,000,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+            <label class="col-span-2 block"><span class="mb-1.5 block text-sm font-medium text-slate-700">현재 월 매출 (선택)</span>
+              <div class="relative"><input id="currentSales" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="" placeholder="0" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div>
+              <span class="mt-1 block text-xs text-slate-400">입력하면 현재 이익과 손익분기점 대비 여유(안전한계율)를 보여 줍니다.</span></label>
+          </div>
+
+          <label class="flex items-start gap-2 text-sm text-slate-700">
+            <input id="incVat" type="checkbox" checked class="mt-0.5 h-5 w-5 accent-brand-600" />
+            <span>매출·객단가를 부가세 포함 금액으로 보기 <span class="block text-xs text-slate-400">일반과세자 권장 (손님이 실제 결제하는 금액 기준). 간이과세자는 해제하세요.</span></span>
+          </label>
+        </div>
+
+        <!-- 결과 -->
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-brand-900 p-5 text-white shadow-sm">
+            <p class="text-sm text-brand-200">손익분기 월 매출</p>
+            <p id="rBepBig" class="num mt-1 text-3xl font-bold">0원</p>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-white/10 p-3">
+                <p class="text-xs text-brand-200">하루 최소 매출</p>
+                <p id="rDaily" class="num mt-0.5 text-lg font-bold">0원</p>
+              </div>
+              <div class="rounded-xl bg-white/10 p-3">
+                <p class="text-xs text-brand-200">하루 최소 손님·주문</p>
+                <p id="rCustomers" class="num mt-0.5 text-lg font-bold">0명</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="mb-1 font-semibold text-slate-900">계산 내역</h2>
+            <div id="detailRows"></div>
+          </div>
+
+          <div id="targetBox" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 id="targetTitle" class="mb-1 font-semibold text-slate-900">목표 순이익 달성</h2>
+            <div id="targetRows"></div>
+          </div>
+
+          <div id="currentBox" class="hidden rounded-2xl border p-5 shadow-sm">
+            <h2 class="mb-1 font-semibold text-slate-900">현재 매출 진단</h2>
+            <div id="currentRows"></div>
+          </div>
+
+          <!-- ADSENSE_SLOT -->
+          <div class="ad-slot my-6" data-ad-position="result-bottom"></div>
+        </div>
+      </div>
+
+      <!-- ===== 실무 가이드 ===== -->
+      <article class="guide mt-12 space-y-8 text-[15px] leading-7 text-slate-700">
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">손익분기점(BEP), 이렇게 계산합니다</h2>
+          <div class="space-y-3">
+            <p>손익분기점(Break-Even Point)은 <strong>이익도 손해도 없는 매출</strong>, 즉 한 달 동안 들어간 모든 비용을 딱 메우는 매출액입니다. 이 선을 넘는 순간부터 매장이 돈을 벌기 시작합니다. 계산의 핵심은 비용을 ‘매출과 상관없이 나가는 고정비’와 ‘매출에 비례해 늘어나는 변동비’로 나누는 것입니다.</p>
+            <div class="rounded-xl bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
+              공헌이익률 = 1 − 변동비율<br />
+              손익분기 매출(공급가액) = 월 고정비 ÷ 공헌이익률<br />
+              손익분기 매출(부가세 포함) = 공급가액 기준 × 1.1<br />
+              하루 최소 매출 = 손익분기 매출 ÷ 월 영업일수<br />
+              <strong>하루 최소 손님 수 = 하루 최소 매출 ÷ 객단가 (올림)</strong><br />
+              목표 이익 달성 매출 = (월 고정비 + 목표 순이익) ÷ 공헌이익률
+            </div>
+            <p><strong>공헌이익률</strong>은 매출 1원 중 고정비를 갚는 데 쓸 수 있는 몫입니다. 변동비율이 40%라면 손님이 1만 원(공급가액)을 결제할 때마다 6,000원이 고정비를 메우는 데 쓰입니다. 그래서 같은 고정비라도 변동비율이 높으면 손익분기 매출이 크게 올라갑니다. 변동비율을 40%에서 45%로 5%포인트만 올려도 손익분기 매출은 약 9% 늘어납니다.</p>
+            <p>일반과세자의 매출에는 손님이 낸 부가세 10%가 섞여 있지만 이 돈은 나라에 내야 하므로, 계산은 공급가액 기준으로 하고 결과를 다시 부가세 포함 금액으로 바꿔 보여 줍니다. 포스기나 카드 단말기에 찍히는 매출과 바로 비교할 수 있게 하기 위해서입니다.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">실제 매장 예시</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 1) 20평 국밥집 (월 26일 영업)</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>월세 200만 + 인건비 550만 + 관리비·공과금 80만 + 통신·보험·기타 40만 = <strong>고정비 870만 원</strong>, 변동비율 40%, 객단가 1만 원</p>
+                <ul>
+                  <li>공헌이익률: 1 − 0.40 = 0.60</li>
+                  <li>손익분기 매출(공급가액): 870만 ÷ 0.60 = 1,450만 원</li>
+                  <li>부가세 포함: <strong>월 1,595만 원</strong></li>
+                  <li>하루 최소 매출: 1,595만 ÷ 26일 ≈ 613,462원</li>
+                  <li>하루 최소 손님: 613,462 ÷ 10,000 → <strong>62명</strong></li>
+                </ul>
+                <p>점심 2회전이 기본이라면 좌석 30석으로 충분하지만, 사장님 생활비 300만 원까지 벌려면 하루 약 83명이 필요해 저녁 영업이 사실상 필수입니다.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 2) 1인 운영 테이크아웃 카페 (월 30일 영업)</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>월세 150만 + 알바 인건비 250만 + 공과금 50만 + 기타 30만 = <strong>고정비 480만 원</strong>, 변동비율 30%, 객단가 6,000원</p>
+                <ul>
+                  <li>손익분기 매출(공급가액): 480만 ÷ 0.70 ≈ 6,857,143원</li>
+                  <li>부가세 포함: <strong>월 약 754만 원</strong>, 하루 약 251,429원</li>
+                  <li>하루 최소 손님: <strong>42명</strong></li>
+                  <li>목표 순이익 300만 원: (480만 + 300만) ÷ 0.70 × 1.1 ≈ 월 1,226만 원 → 하루 <strong>69명</strong></li>
+                </ul>
+                <p>객단가를 디저트 세트로 7,000원까지 올리면 같은 목표에 필요한 손님은 하루 59명으로 줄어듭니다. 손님 수를 늘리기 어려운 상권이라면 객단가가 가장 강력한 변수입니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">손익분기점을 낮추는 3가지 방법</h2>
+          <ul>
+            <li><strong>고정비 줄이기:</strong> 월세, 관리비, 피크 외 시간 인력 배치를 점검하세요. 고정비 100만 원을 줄이면 변동비율 40% 기준으로 손익분기 매출이 약 167만 원(공급가액) 낮아집니다.</li>
+            <li><strong>변동비율 낮추기:</strong> 원가율 관리와 배달 비중 조절이 핵심입니다. 메뉴별 원가는 <a href="food-cost.html" class="text-brand-600 underline">원가율 계산기</a>, 배달 수수료는 <a href="delivery-fee.html" class="text-brand-600 underline">배달앱 수수료 계산기</a>로 확인하세요.</li>
+            <li><strong>객단가 올리기:</strong> 세트·사이드 메뉴, 음료 추가 유도로 객단가를 10% 올리면 필요한 손님 수가 약 9% 줄어듭니다.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 고정비와 변동비는 어떻게 구분하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">매출이 0원이어도 매달 나가는 돈이 고정비입니다. 월세, 관리비, 정직원 급여, 4대보험, 대출이자, 통신비, 보험료, 정기 구독료가 여기에 해당합니다. 반대로 매출이 늘수록 함께 늘어나는 돈이 변동비로, 식재료비, 포장재, 카드·배달 수수료가 대표적입니다. 전기·가스처럼 둘 다에 걸친 비용은 기본료를 고정비로, 사용량 증가분을 변동비로 보면 됩니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 사장님 본인 인건비도 고정비에 넣어야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">넣는 것을 권합니다. 사장님 인건비를 빼고 계산한 손익분기점은 ‘가게가 적자는 아닌 수준’일 뿐, 사장님이 생활비를 가져갈 수 있는 수준이 아닙니다. 본인 인건비를 고정비에 넣거나 목표 월 순이익 칸에 입력해 실제로 필요한 매출을 확인하세요.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 변동비율은 보통 몇 %인가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">업종마다 다르지만 일반 음식점은 식재료 원가율 30~35%에 카드 수수료와 소모품을 더해 35~45% 수준이 많고, 카페는 25~35%, 배달 비중이 높은 매장은 배달 수수료와 배달비 때문에 50%를 넘기도 합니다. 정확한 값은 최근 3개월 매입·수수료 합계를 같은 기간 공급가액 매출로 나눠 구하는 것이 좋습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 손익분기 매출을 넘으면 그만큼 다 이익인가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">아닙니다. 손익분기점을 넘은 매출에서도 변동비는 계속 나가므로, 초과 매출에 공헌이익률(1 − 변동비율)을 곱한 금액만 이익이 됩니다. 변동비율이 40%라면 손익분기 이후 매출 100만 원당 60만 원이 이익입니다. 또한 여기서 말하는 이익은 종합소득세 납부 전 금액입니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 창업 전에 손익분기점을 어떻게 활용하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">후보 점포의 월세와 예상 인건비로 손익분기 하루 손님 수를 계산한 뒤, 실제로 그 상권에서 그만큼 손님을 받을 수 있는지 주변 매장의 피크 시간 회전 수와 비교해 보세요. 좌석 수와 영업시간으로 감당할 수 없는 손님 수가 나온다면 월세 협상이나 객단가 조정이 먼저 필요합니다.</p></details>
+          </div>
+        </section>
+
+        <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong class="mb-1 block">참고용 고지</strong>
+          이 계산기는 입력한 고정비·변동비율·객단가가 한 달 내내 일정하다고 가정한 단순 모형으로, 계절별 매출 변동, 감가상각비, 초기 투자금 회수, 종합소득세는 반영하지 않았습니다. 창업·투자 판단에는 실제 매입·매출 자료를 바탕으로 세무사 등 전문가와 함께 검토하시기 바랍니다. 인건비를 정확히 넣으려면 <a href="juhyu.html" class="underline">알바 주휴수당 계산기</a>와 <a href="insurance.html" class="underline">4대보험 사업자 부담금 계산기</a>를 함께 이용해 보세요.
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-6 md:flex-row md:justify-between">
+        <div>
+          <p class="font-bold text-slate-800">사장님 계산소</p>
+          <p class="mt-1">소상공인·자영업자를 위한 무료 실무 계산기</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="about.html" class="hover:text-slate-800">사이트 소개</a>
+          <a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a>
+          <a href="terms.html" class="hover:text-slate-800">이용약관</a>
+          <a href="contact.html" class="hover:text-slate-800">문의</a>
+        </nav>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-400">본 사이트의 계산 결과는 입력값과 공개된 기준을 바탕으로 한 참고용 추정치이며, 법적·세무적 효력이 없습니다. 정확한 금액은 관할 기관, 세무사·노무사 등 전문가와 확인하시기 바랍니다.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> 사장님 계산소. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== 공통: 모바일 메뉴 ===== */
+    const CATEGORIES = [
+      { id: 'sales', name: '매출·수수료' }, { id: 'labor', name: '인건비·노무' }, { id: 'tax', name: '세무·고정비' },
+    ];
+    const TOOLS = [
+      ['delivery-fee.html', 'sales', '🛵', '배달앱 수수료·실수령액 계산기'],
+      ['card-fee.html', 'sales', '💳', '카드 수수료 계산기'],
+      ['food-cost.html', 'sales', '🍲', '음식점 원가율·마진율 계산기'],
+      ['bep.html', 'sales', '📈', '매장 손익분기점(BEP) 계산기'],
+      ['juhyu.html', 'labor', '🧑‍🍳', '알바 주휴수당·실수령액 계산기'],
+      ['insurance.html', 'labor', '🛡️', '4대보험 사업자 부담금 계산기'],
+      ['severance.html', 'labor', '💼', '퇴직금 예상 계산기'],
+      ['annual-leave.html', 'labor', '🗓️', '연차수당 계산기'],
+      ['vat.html', 'tax', '🧾', '부가가치세 예상 계산기'],
+      ['rent-ratio.html', 'tax', '🏪', '매출 대비 임대료 비중 계산기'],
+    ];
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      menu.innerHTML = `<div class="mx-auto max-w-5xl space-y-5 px-4 py-4">${CATEGORIES.map((c) => `
+        <div><p class="mb-2 text-xs font-semibold tracking-wide text-slate-400">${c.name}</p><ul class="space-y-1">
+        ${TOOLS.filter((t) => t[1] === c.id).map((t) => `<li><a href="${t[0]}" class="block rounded-lg px-3 py-2 text-[15px] text-slate-800 hover:bg-brand-50">${t[2]} ${t[3]}</a></li>`).join('')}
+        </ul></div>`).join('')}
+        <div class="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600"><a href="about.html">사이트 소개</a><a href="contact.html">문의</a></div></div>`;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    /* ===== 유틸 ===== */
+    const $ = (id) => document.getElementById(id);
+    const won = (n) => `${Math.round(Number.isFinite(n) ? n : 0).toLocaleString('ko-KR')}원`;
+    const toNum = (s) => { const n = Number(String(s).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+    const val = (id) => toNum($(id).value);
+    const row = (label, value, opt = {}) => `
+      <div class="flex items-baseline justify-between gap-3 py-2 ${opt.strong ? 'border-t border-slate-200 pt-3' : ''}">
+        <span class="${opt.strong ? 'font-semibold text-slate-900' : 'text-slate-600'}">${label}${opt.sub ? `<span class="ml-1 text-xs text-slate-400">${opt.sub}</span>` : ''}</span>
+        <span class="num shrink-0 ${opt.strong ? 'text-lg font-bold text-brand-700' : opt.cls || 'text-slate-900'}">${value}</span>
+      </div>`;
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fmtInput = (el) => { const raw = el.value.replace(/[^0-9]/g, ''); el.value = raw ? Number(raw).toLocaleString('ko-KR') : ''; };
+
+    /* ===== 고정비 목록 ===== */
+    let fixed = [
+      { name: '월세', cost: 2000000 }, { name: '인건비', cost: 5500000 },
+      { name: '관리비·공과금', cost: 800000 }, { name: '통신·보험·기타', cost: 400000 },
+    ];
+    const inputCls = 'h-11 rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100';
+    function renderFixed() {
+      $('fixedList').innerHTML = fixed.map((it, i) => `
+        <div class="flex items-center gap-2" data-i="${i}">
+          <input data-field="name" class="${inputCls} min-w-0 flex-1" value="${esc(it.name)}" placeholder="항목명" aria-label="고정비 항목 ${i + 1}" />
+          <div class="relative w-36 shrink-0">
+            <input data-field="cost" class="num ${inputCls} w-full pr-8 text-right" inputmode="numeric" value="${it.cost ? it.cost.toLocaleString('ko-KR') : ''}" placeholder="0" aria-label="고정비 금액 ${i + 1}" />
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span>
+          </div>
+          <button type="button" data-del class="flex h-11 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label="항목 삭제">✕</button>
+        </div>`).join('');
+    }
+    $('fixedList').addEventListener('input', (e) => {
+      const wrap = e.target.closest('[data-i]'); if (!wrap) return;
+      const i = Number(wrap.dataset.i), f = e.target.dataset.field;
+      if (f === 'cost') { fmtInput(e.target); fixed[i].cost = toNum(e.target.value); update(); }
+      if (f === 'name') fixed[i].name = e.target.value;
+    });
+    $('fixedList').addEventListener('focusin', (e) => { if (e.target.dataset.field === 'cost') e.target.select(); });
+    $('fixedList').addEventListener('click', (e) => {
+      if (!e.target.closest('[data-del]')) return;
+      fixed.splice(Number(e.target.closest('[data-i]').dataset.i), 1); renderFixed(); update();
+    });
+    $('addFixed').addEventListener('click', () => {
+      fixed.push({ name: '', cost: 0 }); renderFixed(); update();
+      $('fixedList').lastElementChild.querySelector('input').focus();
+    });
+
+    /* ===== 계산 ===== */
+    function update() {
+      const F = fixed.reduce((s, it) => s + it.cost, 0);
+      const v = Math.min(val('varRate'), 99.9) / 100;
+      const cm = 1 - v; // 공헌이익률
+      const vatMul = $('incVat').checked ? 1.1 : 1;
+      const days = Math.max(val('days'), 1), ticket = val('ticket');
+      const target = val('targetProfit'), current = val('currentSales');
+
+      const bepNet = cm > 0 ? F / cm : 0;
+      const bep = bepNet * vatMul;
+      const daily = bep / days;
+      const cust = ticket > 0 ? Math.ceil(daily / ticket - 1e-9) : 0;
+
+      $('fixedSum').textContent = won(F);
+      $('rBepBig').textContent = won(bep);
+      $('rDaily').textContent = won(daily);
+      $('rCustomers').textContent = ticket > 0 ? `${cust.toLocaleString('ko-KR')}명` : '-';
+
+      $('detailRows').innerHTML =
+        row('월 고정비 합계', won(F))
+        + row('공헌이익률', `${(cm * 100).toFixed(1)}%`, { sub: `(1 − 변동비율 ${(v * 100).toFixed(1)}%)` })
+        + row('손익분기 매출 (공급가액)', won(bepNet))
+        + (vatMul > 1 ? row('손익분기 매출 (부가세 포함)', won(bep)) : '')
+        + row('그때 변동비', won(bepNet * v), { sub: '(식재료·수수료 등)' })
+        + row(`하루 최소 매출 (${days}일)`, won(daily), { strong: true })
+        + (ticket > 0 ? row(`하루 최소 손님 (객단가 ${won(ticket)})`, `${cust.toLocaleString('ko-KR')}명`, { sub: `· 월 ${(cust * days).toLocaleString('ko-KR')}명` }) : '');
+
+      // 목표 이익
+      $('targetBox').classList.toggle('hidden', target <= 0);
+      if (target > 0) {
+        const tNet = cm > 0 ? (F + target) / cm : 0, t = tNet * vatMul, tDaily = t / days;
+        const tCust = ticket > 0 ? Math.ceil(tDaily / ticket - 1e-9) : 0;
+        $('targetTitle').textContent = `목표 순이익 ${won(target)} 달성`;
+        $('targetRows').innerHTML = row('필요 월 매출', won(t))
+          + row('하루 필요 매출', won(tDaily))
+          + (ticket > 0 ? row('하루 필요 손님', `${tCust.toLocaleString('ko-KR')}명`, { strong: true, sub: `(손익분기 대비 +${(tCust - cust).toLocaleString('ko-KR')}명)` }) : '');
+      }
+
+      // 현재 매출 진단
+      const box = $('currentBox');
+      box.classList.toggle('hidden', current <= 0);
+      if (current > 0) {
+        const profit = (current / vatMul) * cm - F;
+        const safety = bep > 0 ? (current - bep) / current * 100 : 0;
+        const ok = profit >= 0;
+        box.className = `rounded-2xl border p-5 shadow-sm ${ok ? 'border-emerald-200 bg-emerald-50' : 'border-rose-200 bg-rose-50'}`;
+        $('currentRows').innerHTML = row('현재 월 매출', won(current))
+          + row(ok ? '예상 월 이익 (세전)' : '예상 월 적자', won(Math.abs(profit)), { strong: true })
+          + row('손익분기점 대비', `${ok ? '+' : '−'}${won(Math.abs(current - bep))}`, { cls: ok ? 'text-emerald-700' : 'text-rose-600' })
+          + row('안전한계율', `${safety.toFixed(1)}%`, { sub: ok ? '(매출이 이만큼 줄어도 적자 아님)' : '(손익분기점 미달)', cls: ok ? 'text-emerald-700' : 'text-rose-600' });
+      }
+    }
+
+    /* ===== 입력 처리 ===== */
+    document.querySelectorAll('input[data-num], input[data-dec]').forEach((el) => {
+      el.addEventListener('focus', () => el.select());
+      el.addEventListener('input', () => {
+        if (el.hasAttribute('data-num')) fmtInput(el);
+        else el.value = el.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        update();
+      });
+    });
+    $('incVat').addEventListener('change', update);
+
+    renderFixed();
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>문의하기 - 계산기 추가 요청·오류 제보 | 사장님 계산소</title>
+  <meta name="description" content="사장님 계산소에 계산 오류 제보, 바뀐 요율 정보, 새 계산기 추가 요청, 제휴·광고 문의를 보내 주세요. 문의 양식은 서버에 저장되지 않고 이용 중인 메일 앱으로 바로 연결됩니다." />
+  <link rel="canonical" href="https://sajang-calc.salesfather.workers.dev/contact.html" />
+  <meta name="theme-color" content="#1d4fd7" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="사장님 계산소" />
+  <meta property="og:title" content="사장님 계산소 문의하기" />
+  <meta property="og:description" content="계산 오류 제보, 새 계산기 요청, 제휴 문의를 보내 주세요." />
+  <meta property="og:url" content="https://sajang-calc.salesfather.workers.dev/contact.html" />
+  <meta property="og:image" content="https://sajang-calc.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 애드센스 승인 후 아래 주석 해제
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef5ff', 100: '#d9e8ff', 200: '#bcd7ff', 500: '#2563eb', 600: '#1d4fd7', 700: '#1b3fae', 900: '#14254f' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ul li + li { margin-top: .25rem; }
+  </style>
+
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "사장님 계산소 문의하기",
+    "url": "https://sajang-calc.salesfather.workers.dev/contact.html",
+    "inLanguage": "ko-KR",
+    "isPartOf": { "@type": "WebSite", "name": "사장님 계산소", "url": "https://sajang-calc.salesfather.workers.dev/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://sajang-calc.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "문의하기", "item": "https://sajang-calc.salesfather.workers.dev/contact.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "문의하면 언제 답변을 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "보내 주신 메일은 확인 후 영업일 기준 3일 이내에 답변드리는 것을 원칙으로 합니다. 계산 오류 제보는 확인되는 대로 계산기에 바로 반영합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "문의 양식에 입력한 내용은 저장되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "저장되지 않습니다. 문의 양식은 이용 중인 메일 앱을 열어 내용을 채워 주는 기능만 하며, 사이트 서버로 아무것도 전송하지 않습니다. 실제 발송은 이용자가 메일 앱에서 직접 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "개별 세무·노무 상담도 해 주나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "사장님 계산소는 계산기와 일반적인 실무 정보를 제공하는 사이트로, 개별 사업장에 대한 세무·노무 상담은 하지 않습니다. 구체적인 사안은 국세청 상담센터(126), 고용노동부 고객상담센터(1350), 세무사·노무사와 상담하시기 바랍니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "오류를 제보할 때 무엇을 적으면 좋나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "어떤 계산기에서, 어떤 값을 넣었을 때, 어떤 결과가 나왔고 실제로는 얼마여야 하는지를 적어 주시면 가장 빠르게 확인할 수 있습니다. 근거가 되는 고시나 정산서 항목명이 있다면 함께 알려 주세요. 매출·급여 등 실제 개인정보는 적지 않으셔도 됩니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">₩</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">사장님 계산소</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="index.html#sales" class="hover:text-brand-600">매출·수수료</a>
+        <a href="index.html#labor" class="hover:text-brand-600">인건비·노무</a>
+        <a href="index.html#tax" class="hover:text-brand-600">세무·고정비</a>
+        <a href="about.html" class="hover:text-brand-600">소개</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden"></div>
+  </header>
+
+  <main class="flex-1">
+    <div class="mx-auto max-w-3xl px-4 py-10">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">문의하기</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">문의하기</h1>
+      <p class="mt-3 text-[15px] leading-7 text-slate-600">계산 결과가 실제와 다르거나, 바뀐 요율을 알고 계시거나, 꼭 필요한 계산기가 있다면 알려 주세요. 보내 주신 내용은 확인 후 <strong class="text-slate-900">영업일 기준 3일 이내</strong>에 답변드립니다.</p>
+
+      <!-- 문의 유형 안내 -->
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <p class="text-2xl">🐞</p><h2 class="mt-2 font-semibold text-slate-900">오류 제보</h2>
+          <p class="mt-1 text-sm leading-6 text-slate-500">계산 결과가 정산서·고지서와 다를 때, 바뀐 요율을 발견했을 때</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <p class="text-2xl">➕</p><h2 class="mt-2 font-semibold text-slate-900">계산기 추가 요청</h2>
+          <p class="mt-1 text-sm leading-6 text-slate-500">매장 운영에 필요한데 아직 없는 계산기, 기존 계산기에 필요한 기능</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <p class="text-2xl">🤝</p><h2 class="mt-2 font-semibold text-slate-900">제휴·광고</h2>
+          <p class="mt-1 text-sm leading-6 text-slate-500">소상공인 지원 기관·단체와의 협력, 콘텐츠 제휴 문의</p>
+        </div>
+      </div>
+
+      <!-- 이메일 -->
+      <div class="mt-6 flex flex-col gap-3 rounded-2xl bg-brand-900 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm text-brand-200">이메일로 바로 문의</p>
+          <p id="emailText" class="mt-0.5 text-lg font-bold">salesfather@naver.com</p>
+        </div>
+        <button id="copyEmail" type="button" class="rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold hover:bg-white/25">이메일 주소 복사</button>
+      </div>
+
+      <!-- 문의 양식 -->
+      <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">문의 양식</h2>
+        <p class="mt-1 text-sm text-slate-500">작성 후 버튼을 누르면 이용 중인 메일 앱이 열리고 내용이 자동으로 채워집니다.</p>
+        <div class="mt-5 space-y-4">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">문의 유형</span>
+              <select id="type" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+                <option>계산 오류 제보</option>
+                <option>요율·기준 변경 제보</option>
+                <option>새 계산기 추가 요청</option>
+                <option>기존 계산기 기능 개선</option>
+                <option>제휴·광고 문의</option>
+                <option>기타</option>
+              </select></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">관련 계산기</span>
+              <select id="tool" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"></select></label>
+          </div>
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">내용</span>
+            <textarea id="message" rows="7" maxlength="2000" class="w-full rounded-xl border border-slate-300 p-3 text-base leading-7 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              placeholder="예) 배달앱 수수료 계산기에서 주문금액 25,000원, 쿠팡이츠 상위 구간을 넣었을 때 정산금액이 실제 정산서보다 300원 적게 나와요. 정산서에는 ○○ 항목이 따로 있습니다."></textarea>
+            <span class="mt-1 flex justify-between text-xs text-slate-400"><span>실제 매출·급여 등 개인정보는 적지 않으셔도 됩니다.</span><span><span id="count">0</span>/2000</span></span></label>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <a id="sendMail" href="#" class="flex h-12 items-center justify-center rounded-xl bg-brand-600 font-semibold text-white hover:bg-brand-700">메일 앱으로 보내기</a>
+            <button id="copyAll" type="button" class="h-12 rounded-xl border border-slate-300 bg-white font-semibold text-slate-700 hover:border-brand-300">내용 전체 복사</button>
+          </div>
+          <p id="toast" class="hidden rounded-lg bg-emerald-50 px-3 py-2 text-center text-sm text-emerald-700"></p>
+        </div>
+      </section>
+
+      <!-- 개인정보 비수집 고지 -->
+      <aside class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm leading-6 text-emerald-900">
+        <strong class="mb-1 block">개인정보 비수집 고지</strong>
+        이 문의 양식은 <b>사이트 서버로 아무 정보도 전송하거나 저장하지 않습니다.</b> 버튼을 누르면 이용자의 기기에 설치된 메일 앱이 열려 작성한 내용이 채워질 뿐이며, 실제 발송 여부는 이용자가 직접 결정합니다. 메일로 문의하시는 경우 회신 이메일 주소와 문의 내용은 답변 목적으로만 사용하고, 답변 완료 후 1년 이내에 파기합니다. 자세한 내용은 <a href="privacy.html" class="font-semibold underline">개인정보처리방침</a>을 확인하세요.
+      </aside>
+
+      <!-- FAQ -->
+      <section class="mt-10">
+        <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+        <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 문의하면 언제 답변을 받을 수 있나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">보내 주신 메일은 확인 후 영업일 기준 3일 이내에 답변드리는 것을 원칙으로 합니다. 계산 오류 제보는 확인되는 대로 계산기에 바로 반영합니다.</p></details>
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 문의 양식에 입력한 내용은 저장되나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">저장되지 않습니다. 문의 양식은 이용 중인 메일 앱을 열어 내용을 채워 주는 기능만 하며, 사이트 서버로 아무것도 전송하지 않습니다. 실제 발송은 이용자가 메일 앱에서 직접 합니다.</p></details>
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 개별 세무·노무 상담도 해 주나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">사장님 계산소는 계산기와 일반적인 실무 정보를 제공하는 사이트로, 개별 사업장에 대한 세무·노무 상담은 하지 않습니다. 구체적인 사안은 국세청 상담센터(126), 고용노동부 고객상담센터(1350), 세무사·노무사와 상담하시기 바랍니다.</p></details>
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 오류를 제보할 때 무엇을 적으면 좋나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">어떤 계산기에서, 어떤 값을 넣었을 때, 어떤 결과가 나왔고 실제로는 얼마여야 하는지를 적어 주시면 가장 빠르게 확인할 수 있습니다. 근거가 되는 고시나 정산서 항목명이 있다면 함께 알려 주세요. 매출·급여 등 실제 개인정보는 적지 않으셔도 됩니다.</p></details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-6 md:flex-row md:justify-between">
+        <div>
+          <p class="font-bold text-slate-800">사장님 계산소</p>
+          <p class="mt-1">소상공인·자영업자를 위한 무료 실무 계산기</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="about.html" class="hover:text-slate-800">사이트 소개</a>
+          <a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a>
+          <a href="terms.html" class="hover:text-slate-800">이용약관</a>
+          <a href="contact.html" class="hover:text-slate-800">문의</a>
+        </nav>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-400">본 사이트의 계산 결과는 입력값과 공개된 기준을 바탕으로 한 참고용 추정치이며, 법적·세무적 효력이 없습니다. 정확한 금액은 관할 기관, 세무사·노무사 등 전문가와 확인하시기 바랍니다.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> 사장님 계산소. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== 공통: 모바일 메뉴 ===== */
+    const CATEGORIES = [
+      { id: 'sales', name: '매출·수수료' }, { id: 'labor', name: '인건비·노무' }, { id: 'tax', name: '세무·고정비' },
+    ];
+    const TOOLS = [
+      ['delivery-fee.html', 'sales', '🛵', '배달앱 수수료·실수령액 계산기'],
+      ['card-fee.html', 'sales', '💳', '카드 수수료 계산기'],
+      ['food-cost.html', 'sales', '🍲', '음식점 원가율·마진율 계산기'],
+      ['bep.html', 'sales', '📈', '매장 손익분기점(BEP) 계산기'],
+      ['juhyu.html', 'labor', '🧑‍🍳', '알바 주휴수당·실수령액 계산기'],
+      ['insurance.html', 'labor', '🛡️', '4대보험 사업자 부담금 계산기'],
+      ['severance.html', 'labor', '💼', '퇴직금 예상 계산기'],
+      ['annual-leave.html', 'labor', '🗓️', '연차수당 계산기'],
+      ['vat.html', 'tax', '🧾', '부가가치세 예상 계산기'],
+      ['rent-ratio.html', 'tax', '🏪', '매출 대비 임대료 비중 계산기'],
+    ];
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      menu.innerHTML = `<div class="mx-auto max-w-5xl space-y-5 px-4 py-4">${CATEGORIES.map((c) => `
+        <div><p class="mb-2 text-xs font-semibold tracking-wide text-slate-400">${c.name}</p><ul class="space-y-1">
+        ${TOOLS.filter((t) => t[1] === c.id).map((t) => `<li><a href="${t[0]}" class="block rounded-lg px-3 py-2 text-[15px] text-slate-800 hover:bg-brand-50">${t[2]} ${t[3]}</a></li>`).join('')}
+        </ul></div>`).join('')}
+        <div class="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600"><a href="about.html">사이트 소개</a><a href="contact.html">문의</a></div></div>`;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    /* ===== 문의 받을 이메일 (배포 전 실제 주소로 교체) ===== */
+    const CONTACT_EMAIL = 'salesfather@naver.com';
+
+    const $ = (id) => document.getElementById(id);
+    $('emailText').textContent = CONTACT_EMAIL;
+    $('tool').innerHTML = '<option value="">선택 안 함</option>' + TOOLS.map((t) => `<option>${t[3]}</option>`).join('');
+
+    // 다른 계산기 페이지에서 contact.html?tool=delivery-fee.html 형태로 들어오면 자동 선택
+    const pre = new URLSearchParams(location.search).get('tool');
+    if (pre) { const t = TOOLS.find((x) => x[0] === pre); if (t) $('tool').value = t[3]; }
+
+    function compose() {
+      const type = $('type').value, tool = $('tool').value, msg = $('message').value.trim();
+      const subject = `[사장님 계산소] ${type}${tool ? ` - ${tool}` : ''}`;
+      const body = `문의 유형: ${type}\n관련 계산기: ${tool || '-'}\n\n${msg}`;
+      return { subject, body };
+    }
+    function refresh() {
+      const { subject, body } = compose();
+      $('sendMail').href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      $('count').textContent = $('message').value.length;
+    }
+    function toast(text) {
+      const t = $('toast'); t.textContent = text; t.classList.remove('hidden');
+      clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), 2500);
+    }
+    async function copy(text, done) {
+      try { await navigator.clipboard.writeText(text); toast(done); }
+      catch (e) { // 클립보드 권한이 없는 환경 대비
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast(done); } catch (_) { toast('복사가 지원되지 않는 환경입니다. 직접 선택해 복사해 주세요.'); }
+        ta.remove();
+      }
+    }
+
+    ['type', 'tool'].forEach((id) => $(id).addEventListener('change', refresh));
+    $('message').addEventListener('input', refresh);
+    $('sendMail').addEventListener('click', (e) => {
+      if (!$('message').value.trim()) { e.preventDefault(); toast('내용을 입력해 주세요.'); $('message').focus(); }
+    });
+    $('copyAll').addEventListener('click', () => {
+      const { subject, body } = compose();
+      copy(`받는 사람: ${CONTACT_EMAIL}\n제목: ${subject}\n\n${body}`, '문의 내용이 복사되었습니다. 원하는 메일 서비스에 붙여넣어 보내 주세요.');
+    });
+    $('copyEmail').addEventListener('click', () => copy(CONTACT_EMAIL, '이메일 주소가 복사되었습니다.'));
+    refresh();
+  </script>
+</body>
+</html>

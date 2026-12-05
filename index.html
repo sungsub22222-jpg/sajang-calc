@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>사장님 계산소 - 소상공인·자영업자를 위한 무료 실무 계산기</title>
+  <meta name="description" content="배달앱 수수료, 카드 수수료, 알바 주휴수당, 4대보험, 퇴직금, 부가세까지. 소상공인·자영업자 사장님이 매일 쓰는 실무 계산기 10종을 회원가입 없이 무료로 제공합니다." />
+  <meta name="keywords" content="소상공인 계산기, 자영업자 계산기, 배달앱 수수료, 주휴수당 계산기, 4대보험 계산기, 부가세 계산기, 손익분기점" />
+  <link rel="canonical" href="https://sajang-calc.salesfather.workers.dev/" />
+  <meta name="theme-color" content="#1d4fd7" />
+  <meta name="naver-site-verification" content="8517d64c881dd24f5d86ec456e7bbfc26764e764" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="사장님 계산소" />
+  <meta property="og:title" content="사장님 계산소 - 소상공인·자영업자를 위한 무료 실무 계산기" />
+  <meta property="og:description" content="배달앱 정산부터 주휴수당, 4대보험, 부가세까지 1분 만에 계산하세요." />
+  <meta property="og:url" content="https://sajang-calc.salesfather.workers.dev/" />
+  <meta property="og:image" content="https://sajang-calc.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 애드센스 승인 후 아래 주석 해제
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef5ff', 100: '#d9e8ff', 200: '#bcd7ff', 500: '#2563eb', 600: '#1d4fd7', 700: '#1b3fae', 900: '#14254f' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "사장님 계산소",
+    "url": "https://sajang-calc.salesfather.workers.dev/",
+    "inLanguage": "ko-KR",
+    "description": "소상공인·자영업자를 위한 무료 실무 계산기"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "사장님 계산소는 정말 무료인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 회원가입이나 결제 없이 모든 계산기를 무료로 이용할 수 있습니다. 사이트 운영비는 페이지 안의 광고로 충당합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 매출이나 급여 정보가 저장되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "저장되지 않습니다. 모든 계산은 이용자의 브라우저 안에서만 이뤄지며, 입력값은 서버로 전송되지 않고 페이지를 닫으면 사라집니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 기준은 언제 기준인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 최저임금 10,320원, 국민연금 9.5%, 건강보험 7.19% 등 2026년 기준을 반영했으며, 요율이 바뀌는 1월과 7월 전후로 점검합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과를 신고나 급여 지급에 그대로 써도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "계산 결과는 참고용 추정치입니다. 실제 신고나 지급 전에는 정산서, 관할 기관 안내, 세무사·노무사 등 전문가의 확인을 받으시기 바랍니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">₩</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">사장님 계산소</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="index.html#sales" class="hover:text-brand-600">매출·수수료</a>
+        <a href="index.html#labor" class="hover:text-brand-600">인건비·노무</a>
+        <a href="index.html#tax" class="hover:text-brand-600">세무·고정비</a>
+        <a href="about.html" class="hover:text-brand-600">소개</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden"></div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ===== 히어로 ===== -->
+    <section class="bg-gradient-to-b from-brand-900 to-brand-700 text-white">
+      <div class="mx-auto max-w-5xl px-4 pb-14 pt-12 text-center md:pt-16">
+        <p class="text-sm font-medium text-brand-200">회원가입 없이 · 무료 · 입력값은 서버로 전송되지 않아요</p>
+        <h1 class="mt-3 text-2xl font-bold leading-snug md:text-4xl">사장님, 오늘 계산할 건<br class="md:hidden" /> 무엇인가요?</h1>
+        <p class="mx-auto mt-3 max-w-xl text-[15px] text-brand-100">
+          배달앱 정산부터 알바 주휴수당, 4대보험, 부가세까지 매장 운영에 꼭 필요한 숫자를 1분 만에 확인하세요.
+        </p>
+      </div>
+    </section>
+
+    <div class="mx-auto -mt-8 max-w-5xl px-4">
+      <div class="rounded-2xl bg-white p-5 shadow-lg md:p-8">
+        <!-- 검색 -->
+        <div class="relative mx-auto max-w-xl">
+          <svg class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input id="search" type="search" placeholder="예: 배민, 주휴수당, 부가세" aria-label="계산기 검색"
+            class="h-12 w-full rounded-xl border border-slate-300 bg-white pl-11 pr-4 text-base shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" />
+        </div>
+        <!-- 카드 목록 (JS로 렌더링, JS 꺼져 있어도 아래 noscript 목록으로 크롤링 가능) -->
+        <div id="toolList" class="mt-10 space-y-10"></div>
+        <p id="noResult" class="hidden py-10 text-center text-slate-500"></p>
+        <noscript>
+          <ul class="mt-6 list-disc space-y-1 pl-5">
+            <li><a href="delivery-fee.html">배달앱 수수료·실수령액 계산기</a></li>
+            <li><a href="card-fee.html">카드 수수료 계산기</a></li>
+            <li><a href="food-cost.html">음식점 원가율·마진율 계산기</a></li>
+            <li><a href="bep.html">매장 손익분기점(BEP) 계산기</a></li>
+            <li><a href="juhyu.html">알바 주휴수당·실수령액 계산기</a></li>
+            <li><a href="insurance.html">4대보험 사업자 부담금 계산기</a></li>
+            <li><a href="severance.html">퇴직금 예상 계산기</a></li>
+            <li><a href="annual-leave.html">연차수당 계산기</a></li>
+            <li><a href="vat.html">부가가치세 예상 계산기</a></li>
+            <li><a href="rent-ratio.html">매출 대비 임대료 비중 계산기</a></li>
+          </ul>
+        </noscript>
+      </div>
+
+      <!-- ADSENSE_SLOT -->
+      <div class="ad-slot my-6" data-ad-position="home"></div>
+
+      <!-- 특징 -->
+      <section class="mt-10 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 class="font-semibold text-slate-900">2026년 기준 반영</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">최저임금 10,320원, 국민연금 9.5%, 건강보험 7.19% 등 올해 요율을 적용했습니다.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 class="font-semibold text-slate-900">내 데이터는 내 기기에만</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">모든 계산은 브라우저 안에서 이뤄집니다. 매출·급여 정보가 저장되거나 전송되지 않습니다.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 class="font-semibold text-slate-900">공식과 예시까지</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">계산기마다 계산 공식, 실제 매장 예시, 자주 묻는 질문을 함께 정리했습니다.</p>
+        </div>
+      </section>
+
+      <!-- 홈 소개글 (SEO용 본문) -->
+      <section class="mt-12 space-y-3 text-[15px] leading-7 text-slate-700">
+        <h2 class="text-xl font-bold text-slate-900">사장님 계산소는 이런 분께 필요합니다</h2>
+        <p>
+          배달앱 정산서를 받아 보면 주문은 많은데 통장에 남는 돈이 왜 이것뿐인지 궁금해집니다. 알바생을 새로 뽑을 때는 주휴수당과 4대보험까지
+          포함하면 한 달 인건비가 얼마인지, 부가세 신고 기간에는 이번에 얼마를 내야 할지 미리 알고 싶습니다. 사장님 계산소는 이런 순간에
+          공식과 요율을 일일이 찾아보지 않아도 되도록, 매장 운영에 자주 쓰는 계산을 한곳에 모았습니다.
+        </p>
+        <p>
+          <strong>매출·수수료</strong> 분야에서는 배달앱·카드 수수료를 뺀 실수령액, 메뉴 원가율과 손익분기점을,
+          <strong>인건비·노무</strong> 분야에서는 주휴수당, 4대보험 사업주 부담금, 퇴직금, 연차수당을,
+          <strong>세무·고정비</strong> 분야에서는 일반·간이과세자 부가세와 매출 대비 임대료 비중을 계산할 수 있습니다.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mt-10">
+        <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+        <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 사장님 계산소는 정말 무료인가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">네. 회원가입이나 결제 없이 모든 계산기를 무료로 이용할 수 있습니다. 사이트 운영비는 페이지 안의 광고로 충당합니다.</p></details>
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 입력한 매출이나 급여 정보가 저장되나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">저장되지 않습니다. 모든 계산은 이용자의 브라우저 안에서만 이뤄지며, 입력값은 서버로 전송되지 않고 페이지를 닫으면 사라집니다.</p></details>
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 계산 기준은 언제 기준인가요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">2026년 최저임금 10,320원, 국민연금 9.5%, 건강보험 7.19% 등 2026년 기준을 반영했으며, 요율이 바뀌는 1월과 7월 전후로 점검합니다.</p></details>
+          <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 계산 결과를 신고나 급여 지급에 그대로 써도 되나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+            <p class="mt-3 text-sm leading-6 text-slate-600">계산 결과는 참고용 추정치입니다. 실제 신고나 지급 전에는 정산서, 관할 기관 안내, 세무사·노무사 등 전문가의 확인을 받으시기 바랍니다.</p></details>
+        </div>
+      </section>
+
+      <p class="mt-10 text-center text-sm text-slate-500">필요한 계산기가 없나요? <a href="contact.html" class="font-medium text-brand-600 underline">문의하기</a>로 알려 주세요.</p>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-6 md:flex-row md:justify-between">
+        <div>
+          <p class="font-bold text-slate-800">사장님 계산소</p>
+          <p class="mt-1">소상공인·자영업자를 위한 무료 실무 계산기</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="about.html" class="hover:text-slate-800">사이트 소개</a>
+          <a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a>
+          <a href="terms.html" class="hover:text-slate-800">이용약관</a>
+          <a href="contact.html" class="hover:text-slate-800">문의</a>
+        </nav>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-400">본 사이트의 계산 결과는 입력값과 공개된 기준을 바탕으로 한 참고용 추정치이며, 법적·세무적 효력이 없습니다. 정확한 금액은 관할 기관, 세무사·노무사 등 전문가와 확인하시기 바랍니다.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> 사장님 계산소. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== 계산기 목록 (모든 페이지 공통 데이터) =====
+    const CATEGORIES = [
+      { id: 'sales', name: '매출·수수료', desc: '배달앱·카드 수수료와 마진, 손익분기점' },
+      { id: 'labor', name: '인건비·노무', desc: '알바 급여, 4대보험, 퇴직금, 연차수당' },
+      { id: 'tax', name: '세무·고정비', desc: '부가가치세와 임대료 비중' },
+    ];
+    const TOOLS = [
+      { href: 'delivery-fee.html', cat: 'sales', icon: '🛵', name: '배달앱 수수료·실수령액 계산기', short: '배민·쿠팡이츠·요기요 주문 1건당 정산금액', kw: '배민 배달의민족 쿠팡이츠 요기요 중개수수료 배달비 정산' },
+      { href: 'card-fee.html', cat: 'sales', icon: '💳', name: '카드 수수료 계산기', short: '영세·중소·일반 가맹점 우대수수료 비교', kw: '카드 가맹점 우대수수료 영세 중소' },
+      { href: 'food-cost.html', cat: 'sales', icon: '🍲', name: '음식점 원가율·마진율 계산기', short: '메뉴별 식재료 원가율과 판매가 설정', kw: '원가율 마진율 메뉴 판매가 식재료' },
+      { href: 'bep.html', cat: 'sales', icon: '📈', name: '매장 손익분기점(BEP) 계산기', short: '고정비를 넘기는 월 최소 매출', kw: '손익분기점 BEP 고정비 변동비' },
+      { href: 'juhyu.html', cat: 'labor', icon: '🧑‍🍳', name: '알바 주휴수당·실수령액 계산기', short: '2026년 최저임금 기준 주급·월급·실수령액', kw: '알바 아르바이트 주휴수당 최저임금 시급 실수령액 월급' },
+      { href: 'insurance.html', cat: 'labor', icon: '🛡️', name: '4대보험 사업자 부담금 계산기', short: '직원 1명 고용 시 사장님 부담 보험료', kw: '4대보험 국민연금 건강보험 고용보험 산재보험 사업주' },
+      { href: 'severance.html', cat: 'labor', icon: '💼', name: '퇴직금 예상 계산기', short: '평균임금 기준 퇴직금 예상액', kw: '퇴직금 평균임금 근속' },
+      { href: 'annual-leave.html', cat: 'labor', icon: '🗓️', name: '연차수당 계산기', short: '미사용 연차 일수별 수당', kw: '연차 연차수당 휴가' },
+      { href: 'vat.html', cat: 'tax', icon: '🧾', name: '부가가치세 예상 계산기', short: '일반·간이과세자 부가세 예상 납부액', kw: '부가세 부가가치세 간이과세 일반과세 매입세액' },
+      { href: 'rent-ratio.html', cat: 'tax', icon: '🏪', name: '매출 대비 임대료 비중 계산기', short: '월세가 매출의 몇 %인지, 적정선 진단', kw: '임대료 월세 비중 상가' },
+    ];
+
+    // ===== 카드 렌더링 + 검색 =====
+    const listEl = document.getElementById('toolList');
+    const noResultEl = document.getElementById('noResult');
+    const norm = (s) => s.toLowerCase().replace(/\s+/g, '');
+
+    function render(q = '') {
+      const k = norm(q);
+      const filtered = k ? TOOLS.filter((t) => norm(t.name + t.short + t.kw).includes(k)) : TOOLS;
+      listEl.innerHTML = CATEGORIES.map((c) => {
+        const items = filtered.filter((t) => t.cat === c.id);
+        if (!items.length) return '';
+        return `
+          <section id="${c.id}" class="scroll-mt-20">
+            <div class="mb-3 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+              <h2 class="whitespace-nowrap text-lg font-bold text-slate-900">${c.name}</h2>
+              <span class="text-sm text-slate-500">${c.desc}</span>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              ${items.map((t) => `
+                <a href="${t.href}" class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md">
+                  <span class="text-2xl" aria-hidden="true">${t.icon}</span>
+                  <h3 class="mt-3 font-semibold text-slate-900">${t.name}</h3>
+                  <p class="mt-1 text-sm text-slate-500">${t.short}</p>
+                </a>`).join('')}
+            </div>
+          </section>`;
+      }).join('');
+      noResultEl.classList.toggle('hidden', filtered.length > 0);
+      noResultEl.textContent = filtered.length ? '' : `‘${q}’에 맞는 계산기가 없습니다. 다른 단어로 검색해 보세요.`;
+    }
+    document.getElementById('search').addEventListener('input', (e) => render(e.target.value));
+    render();
+
+    // ===== 모바일 메뉴 =====
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const icon = document.getElementById('menuIcon');
+    menu.innerHTML = `<div class="mx-auto max-w-5xl space-y-5 px-4 py-4">
+      ${CATEGORIES.map((c) => `
+        <div>
+          <p class="mb-2 text-xs font-semibold tracking-wide text-slate-400">${c.name}</p>
+          <ul class="space-y-1">${TOOLS.filter((t) => t.cat === c.id).map((t) =>
+            `<li><a href="${t.href}" class="block rounded-lg px-3 py-2 text-[15px] text-slate-800 hover:bg-brand-50">${t.icon} ${t.name}</a></li>`).join('')}
+          </ul>
+        </div>`).join('')}
+      <div class="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+        <a href="about.html">사이트 소개</a><a href="contact.html">문의</a>
+      </div></div>`;
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+    });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) menuBtn.click(); });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>연차수당 계산기 (연차 발생일수·미사용 연차수당 자동 계산) | 사장님 계산소</title>
+  <meta name="description" content="입사일만 넣으면 1년 미만 월 1개, 1년 이상 15개와 2년마다 1개씩 붙는 가산연차까지 연차 발생일수를 자동 계산하고, 미사용 일수와 1일 통상임금으로 연차미사용수당을 계산합니다. 5인 이상 사업장 기준." />
+  <meta name="keywords" content="연차수당 계산기, 연차 계산기, 연차 발생 기준, 미사용 연차수당, 1년 미만 연차, 가산연차, 1일 통상임금, 5인 이상 연차" />
+  <link rel="canonical" href="https://sajang-calc.salesfather.workers.dev/annual-leave.html" />
+  <meta name="theme-color" content="#1d4fd7" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="사장님 계산소" />
+  <meta property="og:title" content="연차수당 계산기 (연차 발생일수·미사용 수당)" />
+  <meta property="og:description" content="우리 직원 연차는 며칠? 못 쓴 연차는 얼마를 줘야 할까? 입사일만 넣으면 바로 계산." />
+  <meta property="og:url" content="https://sajang-calc.salesfather.workers.dev/annual-leave.html" />
+  <meta property="og:image" content="https://sajang-calc.salesfather.workers.dev/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 애드센스 승인 후 아래 주석 해제
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: '#eef5ff', 100: '#d9e8ff', 200: '#bcd7ff', 500: '#2563eb', 600: '#1d4fd7', 700: '#1b3fae', 900: '#14254f' } },
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { word-break: keep-all; -webkit-text-size-adjust: 100%; }
+    details > summary::-webkit-details-marker { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .guide ul { list-style: disc; padding-left: 1.25rem; }
+    .guide ul li + li { margin-top: .25rem; }
+  </style>
+
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "연차수당 계산기",
+    "url": "https://sajang-calc.salesfather.workers.dev/annual-leave.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://sajang-calc.salesfather.workers.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "연차수당 계산기", "item": "https://sajang-calc.salesfather.workers.dev/annual-leave.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "5인 미만 사업장도 연차를 줘야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "근로기준법의 연차유급휴가 규정은 상시 근로자 5명 이상 사업장에만 적용됩니다. 따라서 5인 미만 사업장은 법적으로 연차를 부여하거나 미사용 연차수당을 지급할 의무가 없습니다. 다만 근로계약서나 취업규칙에 연차를 주기로 정했다면 그 약속에 따라야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "입사 첫해에는 연차가 며칠 생기나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "입사 후 1년 미만 기간에는 1개월 개근할 때마다 1일씩, 최대 11일이 생깁니다. 이 연차는 입사일로부터 1년 안에 써야 합니다. 그리고 1년간 80% 이상 출근하면 1년이 되는 날 15일이 새로 생기므로, 입사 후 2년 동안 최대 26일을 쓸 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "딱 1년 일하고 그만두면 15일 연차수당도 줘야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "대법원 판결과 고용노동부 행정해석에 따르면 1년 근로를 마친 다음 날(입사 366일째)에도 근로관계가 유지되어야 15일 연차가 발생합니다. 예를 들어 1년 계약직이 계약 기간 365일만 근무하고 퇴직하면 1년 미만 기간에 생긴 최대 11일분만 수당 대상이고, 15일분은 생기지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "1일 통상임금은 어떻게 구하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "시급제는 시급에 1일 소정근로시간을 곱합니다(시급 10,320원 × 8시간 = 82,560원). 월급제는 기본급과 고정 수당처럼 매달 정기적·일률적으로 주는 통상임금을 월 소정근로시간(주 40시간이면 209시간)으로 나눈 시급에 8시간을 곱합니다. 식대나 상여금이 통상임금에 들어가는지는 지급 조건에 따라 달라질 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "연차를 안 쓰면 무조건 수당을 줘야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "원칙적으로 사용 기간이 끝날 때까지 쓰지 못한 연차는 수당으로 지급해야 합니다. 다만 사업주가 법에 정한 절차와 시기에 맞춰 서면으로 연차 사용을 촉진했는데도 근로자가 쓰지 않았다면 미사용 연차에 대한 수당 지급 의무가 면제됩니다. 퇴직할 때 남은 연차는 사용 촉진과 관계없이 수당으로 정산합니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">₩</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">사장님 계산소</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="index.html#sales" class="hover:text-brand-600">매출·수수료</a>
+        <a href="index.html#labor" class="hover:text-brand-600">인건비·노무</a>
+        <a href="index.html#tax" class="hover:text-brand-600">세무·고정비</a>
+        <a href="about.html" class="hover:text-brand-600">소개</a>
+      </nav>
+      <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path id="menuIcon" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-slate-200 bg-white md:hidden"></div>
+  </header>
+
+  <main class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <nav aria-label="breadcrumb" class="mb-4 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-slate-800">홈</a><span class="mx-1.5 text-slate-300">/</span>
+        <a href="index.html#labor" class="hover:text-slate-800">인건비·노무</a><span class="mx-1.5 text-slate-300">/</span>
+        <span class="text-slate-700">연차수당 계산기</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">🗓️ 연차수당 계산기</h1>
+      <p class="mt-2 text-slate-600">입사일만 넣으면 지금까지 생긴 연차 일수를 자동으로 계산하고, 못 쓴 연차 일수와 1일 통상임금으로 연차미사용수당을 계산합니다. 상시 근로자 5인 이상 사업장 기준입니다.</p>
+
+      <!-- ADSENSE_SLOT -->
+      <div class="ad-slot my-6" data-ad-position="top"></div>
+
+      <!-- ===== 계산기 ===== -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <!-- 입력 -->
+        <div class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <label class="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+            <input id="over5" type="checkbox" checked class="mt-0.5 h-5 w-5 accent-brand-600" />
+            <span><b>상시 근로자 5인 이상 사업장</b> <span class="block text-xs text-slate-400">5인 미만은 연차 규정이 적용되지 않습니다.</span></span>
+          </label>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">입사일</span>
+              <input id="startDate" type="date" value="2022-03-02" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">기준일 (오늘·퇴직일)</span>
+              <input id="refDate" type="date" value="2026-12-02" class="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" /></label>
+          </div>
+
+          <label class="flex items-start gap-2 text-sm text-slate-700">
+            <input id="attend80" type="checkbox" checked class="mt-0.5 h-5 w-5 accent-brand-600" />
+            <span>매년 80% 이상 출근, 1년 미만 기간은 매월 개근 <span class="block text-xs text-slate-400">해당하지 않으면 실제 발생 일수를 아래에 직접 조정하세요.</span></span>
+          </label>
+
+          <div>
+            <span class="mb-1.5 block text-sm font-medium text-slate-700">1일 통상임금 계산 방식</span>
+            <div id="wageModeBtns" class="grid grid-cols-3 gap-2">
+              <button type="button" data-w="hourly" class="h-11 rounded-xl border text-sm font-semibold">시급제</button>
+              <button type="button" data-w="monthly" class="h-11 rounded-xl border text-sm font-semibold">월급제</button>
+              <button type="button" data-w="direct" class="h-11 rounded-xl border text-sm font-semibold">직접 입력</button>
+            </div>
+          </div>
+
+          <div id="hourlyFields" class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">시급</span>
+              <div class="relative"><input id="hourly" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="10,320" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">1일 소정근로시간</span>
+              <div class="relative"><input id="dailyHours" data-dec class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-12 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="decimal" value="8" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">시간</span></div></label>
+          </div>
+          <div id="monthlyFields" class="hidden grid-cols-2 gap-3">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 통상임금</span>
+              <div class="relative"><input id="monthlyWage" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="2,500,000" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div>
+              <span class="mt-1 block text-xs text-slate-400">기본급+고정수당</span></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">월 소정근로시간</span>
+              <div class="relative"><input id="monthlyHours" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-12 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="209" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">시간</span></div>
+              <span class="mt-1 block text-xs text-slate-400">주 40시간이면 209</span></label>
+          </div>
+          <div id="directFields" class="hidden">
+            <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">1일 통상임금</span>
+              <div class="relative"><input id="directDaily" data-num class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="numeric" value="82,560" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">원</span></div></label>
+          </div>
+
+          <label class="block"><span class="mb-1.5 block text-sm font-medium text-slate-700">미사용 연차 일수</span>
+            <div class="relative"><input id="unused" data-dec class="num h-12 w-full rounded-xl border border-slate-300 bg-white px-3 pr-10 text-right text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" inputmode="decimal" value="5" /><span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">일</span></div>
+            <span class="mt-1 block text-xs text-slate-400">사용 기간이 끝났거나 퇴직 시점에 남은 일수 (반차는 0.5일)</span></label>
+        </div>
+
+        <!-- 결과 -->
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-brand-900 p-5 text-white shadow-sm">
+            <p class="text-sm text-brand-200">연차미사용수당 (세전)</p>
+            <p id="rPayBig" class="num mt-1 text-3xl font-bold">0원</p>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-white/10 p-3">
+                <p class="text-xs text-brand-200">현재 연차 (최근 발생분)</p>
+                <p id="rCurrent" class="num mt-0.5 text-lg font-bold">0일</p>
+              </div>
+              <div class="rounded-xl bg-white/10 p-3">
+                <p class="text-xs text-brand-200">1일 통상임금</p>
+                <p id="rDaily" class="num mt-0.5 text-lg font-bold">0원</p>
+              </div>
+            </div>
+          </div>
+
+          <p id="notice" class="hidden rounded-xl p-4 text-sm leading-6"></p>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="mb-1 font-semibold text-slate-900">계산 내역</h2>
+            <div id="detailRows"></div>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <h2 class="px-5 pt-5 font-semibold text-slate-900">연차 발생 일정</h2>
+            <div class="overflow-x-auto p-3">
+              <table class="num w-full whitespace-nowrap text-sm">
+                <thead><tr class="text-left text-xs text-slate-500">
+                  <th class="px-1.5 py-2 font-medium">발생일</th><th class="px-1.5 py-2 font-medium">구분</th><th class="px-1.5 py-2 text-right font-medium">일수</th><th class="px-1.5 py-2 text-right font-medium">수당</th>
+                </tr></thead>
+                <tbody id="scheduleRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADSENSE_SLOT -->
+          <div class="ad-slot my-6" data-ad-position="result-bottom"></div>
+        </div>
+      </div>
+
+      <!-- ===== 실무 가이드 ===== -->
+      <article class="guide mt-12 space-y-8 text-[15px] leading-7 text-slate-700">
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">연차 발생 기준과 연차수당, 이렇게 계산합니다</h2>
+          <div class="space-y-3">
+            <p>연차유급휴가는 <strong>상시 근로자 5인 이상 사업장</strong>에서 일하는 근로자에게 주는 유급휴가입니다. 정직원뿐 아니라 주 15시간 이상 일하는 아르바이트도 대상이며, 기간 안에 쓰지 못한 연차는 원칙적으로 수당으로 돌려줘야 합니다. 이 계산기는 입사일을 기준으로 연차를 계산합니다.</p>
+            <div class="rounded-xl bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
+              1년 미만: 1개월 개근마다 1일 (최대 11일)<br />
+              1년 이상 (80% 출근): 15일<br />
+              3년차부터: 15일 + (근속연수 − 1) ÷ 2 (소수점 버림), 최대 25일<br />
+              1일 통상임금 = 시급 × 1일 소정근로시간 (월급제: 월 통상임금 ÷ 209 × 8)<br />
+              <strong>연차미사용수당 = 미사용 일수 × 1일 통상임금</strong>
+            </div>
+            <p>예를 들어 근속 1·2년차에는 15일, 3·4년차 16일, 5·6년차 17일처럼 2년마다 하루씩 늘어나 근속 21년차에 최대 25일이 됩니다. 1년 미만 기간에 생긴 최대 11일은 입사일로부터 1년 안에, 1년 이상에서 생긴 연차는 발생일로부터 1년 안에 써야 하며, 그 기간이 끝나는 시점에 남은 일수가 수당 계산 대상입니다.</p>
+            <p>연차수당은 통상임금으로 계산합니다. 통상임금은 기본급과 직책수당처럼 소정근로에 대해 정기적·일률적으로 주는 임금이며, 연장근로수당이나 실적에 따라 달라지는 성과급은 들어가지 않습니다. 정확한 범위는 임금 항목별 지급 조건에 따라 달라질 수 있습니다.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">실제 매장 예시</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 1) 음식점 정직원, 근속 4년 9개월</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>입사 2022-03-02, 기준일 2026-12-02, 월 통상임금 250만 원(주 40시간), 직원 8명</p>
+                <ul>
+                  <li>2026-03-02에 근속 4년 → 15 + (4−1)÷2 = <strong>16일</strong> 발생</li>
+                  <li>1일 통상임금: 2,500,000 ÷ 209 × 8 ≈ 95,694원</li>
+                  <li>이 연차 중 5일을 못 쓰고 사용 기간(2027-03-01)이 끝나면</li>
+                  <li><strong>연차수당: 5일 × 95,694 ≈ 478,469원</strong></li>
+                </ul>
+                <p>2028년 3월(근속 6년)부터는 17일이 됩니다. 연차를 다 쓰도록 미리 사용 계획을 받아 두면 수당 부담과 인력 공백을 함께 관리할 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-semibold text-slate-900">예시 2) 카페 알바, 입사 8개월째</h3>
+              <div class="space-y-2 text-sm leading-6">
+                <p>입사 2026-04-01, 기준일 2026-12-02, 시급 10,320원 × 하루 6시간 × 주 5일, 직원 6명</p>
+                <ul>
+                  <li>1년 미만: 8개월 개근 → <strong>8일</strong> 발생 (최대 11일)</li>
+                  <li>1일 통상임금: 10,320 × 6시간 = 61,920원</li>
+                  <li>지금 그만두면서 3일이 남았다면 <strong>3 × 61,920 = 185,760원</strong> 정산</li>
+                  <li>2027-04-01까지 계속 근무하면 15일이 추가로 생깁니다</li>
+                </ul>
+                <p>알바도 주 15시간 이상, 5인 이상 사업장이면 연차 대상입니다. 퇴사 시 남은 연차는 마지막 급여와 함께 정산하세요.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">사장님이 꼭 챙길 포인트</h2>
+          <ul>
+            <li><strong>5인 기준 판단:</strong> ‘상시 근로자 수’는 최근 1개월 동안 사용한 근로자 연인원을 가동일수로 나눈 평균입니다. 알바와 단시간 근로자도 포함되며, 사장님 본인과 동거 친족만 일하는 경우는 제외됩니다.</li>
+            <li><strong>연차 사용 촉진:</strong> 법에 정한 시기에 서면으로 사용을 독려하고 사용 시기를 지정하는 절차를 거치면, 근로자가 쓰지 않은 연차에 대한 수당 지급 의무가 면제될 수 있습니다.</li>
+            <li><strong>단시간 근로자:</strong> 주 40시간보다 적게 일하는 근로자는 연차를 시간 단위로 비례 계산하는 방법도 있습니다. 이 계산기는 일 단위로 계산하므로 1일 소정근로시간을 실제 근무시간으로 넣어 수당을 맞추세요.</li>
+            <li><strong>퇴직금과 연결:</strong> 퇴직 전년도에 지급한 연차수당의 3/12은 퇴직금 평균임금에 들어갑니다. <a href="severance.html" class="text-brand-600 underline">퇴직금 계산기</a>에서 함께 확인하세요.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+          <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 5인 미만 사업장도 연차를 줘야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">근로기준법의 연차유급휴가 규정은 상시 근로자 5명 이상 사업장에만 적용됩니다. 따라서 5인 미만 사업장은 법적으로 연차를 부여하거나 미사용 연차수당을 지급할 의무가 없습니다. 다만 근로계약서나 취업규칙에 연차를 주기로 정했다면 그 약속에 따라야 합니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 입사 첫해에는 연차가 며칠 생기나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">입사 후 1년 미만 기간에는 1개월 개근할 때마다 1일씩, 최대 11일이 생깁니다. 이 연차는 입사일로부터 1년 안에 써야 합니다. 그리고 1년간 80% 이상 출근하면 1년이 되는 날 15일이 새로 생기므로, 입사 후 2년 동안 최대 26일을 쓸 수 있습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 딱 1년 일하고 그만두면 15일 연차수당도 줘야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">대법원 판결과 고용노동부 행정해석에 따르면 1년 근로를 마친 다음 날(입사 366일째)에도 근로관계가 유지되어야 15일 연차가 발생합니다. 예를 들어 1년 계약직이 계약 기간 365일만 근무하고 퇴직하면 1년 미만 기간에 생긴 최대 11일분만 수당 대상이고, 15일분은 생기지 않습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 1일 통상임금은 어떻게 구하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">시급제는 시급에 1일 소정근로시간을 곱합니다(시급 10,320원 × 8시간 = 82,560원). 월급제는 기본급과 고정 수당처럼 매달 정기적·일률적으로 주는 통상임금을 월 소정근로시간(주 40시간이면 209시간)으로 나눈 시급에 8시간을 곱합니다. 식대나 상여금이 통상임금에 들어가는지는 지급 조건에 따라 달라질 수 있습니다.</p></details>
+            <details class="group p-4"><summary class="flex cursor-pointer list-none justify-between gap-3 font-medium text-slate-900"><span>Q. 연차를 안 쓰면 무조건 수당을 줘야 하나요?</span><span class="text-slate-400 transition group-open:rotate-180">⌄</span></summary>
+              <p class="mt-3 text-sm leading-6 text-slate-600">원칙적으로 사용 기간이 끝날 때까지 쓰지 못한 연차는 수당으로 지급해야 합니다. 다만 사업주가 법에 정한 절차와 시기에 맞춰 서면으로 연차 사용을 촉진했는데도 근로자가 쓰지 않았다면 미사용 연차에 대한 수당 지급 의무가 면제됩니다. 퇴직할 때 남은 연차는 사용 촉진과 관계없이 수당으로 정산합니다.</p></details>
+          </div>
+        </section>
+
+        <aside class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong class="mb-1 block">참고용 고지</strong>
+          이 계산기는 근로기준법 제60조의 입사일 기준 연차 산정 방식을 바탕으로 한 참고용 추정치입니다. 회계연도 기준으로 연차를 운영하는 사업장, 출근율 80% 미만인 해, 육아휴직·산재 휴업 등 출근 간주 기간, 단시간 근로자의 시간 단위 비례 연차, 연차 사용 촉진 여부에 따라 실제 일수와 수당은 달라질 수 있습니다. 정확한 판단은 고용노동부 고객상담센터(국번 없이 1350) 또는 공인노무사와 상담하세요.
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="mt-16 border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-5xl px-4 py-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-6 md:flex-row md:justify-between">
+        <div>
+          <p class="font-bold text-slate-800">사장님 계산소</p>
+          <p class="mt-1">소상공인·자영업자를 위한 무료 실무 계산기</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="about.html" class="hover:text-slate-800">사이트 소개</a>
+          <a href="privacy.html" class="font-semibold text-slate-700 hover:text-slate-900">개인정보처리방침</a>
+          <a href="terms.html" class="hover:text-slate-800">이용약관</a>
+          <a href="contact.html" class="hover:text-slate-800">문의</a>
+        </nav>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-slate-400">본 사이트의 계산 결과는 입력값과 공개된 기준을 바탕으로 한 참고용 추정치이며, 법적·세무적 효력이 없습니다. 정확한 금액은 관할 기관, 세무사·노무사 등 전문가와 확인하시기 바랍니다.</p>
+      <p class="mt-2 text-xs text-slate-400">© <span id="year">2026</span> 사장님 계산소. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== 공통: 모바일 메뉴 ===== */
+    const CATEGORIES = [
+      { id: 'sales', name: '매출·수수료' }, { id: 'labor', name: '인건비·노무' }, { id: 'tax', name: '세무·고정비' },
+    ];
+    const TOOLS = [
+      ['delivery-fee.html', 'sales', '🛵', '배달앱 수수료·실수령액 계산기'],
+      ['card-fee.html', 'sales', '💳', '카드 수수료 계산기'],
+      ['food-cost.html', 'sales', '🍲', '음식점 원가율·마진율 계산기'],
+      ['bep.html', 'sales', '📈', '매장 손익분기점(BEP) 계산기'],
+      ['juhyu.html', 'labor', '🧑‍🍳', '알바 주휴수당·실수령액 계산기'],
+      ['insurance.html', 'labor', '🛡️', '4대보험 사업자 부담금 계산기'],
+      ['severance.html', 'labor', '💼', '퇴직금 예상 계산기'],
+      ['annual-leave.html', 'labor', '🗓️', '연차수당 계산기'],
+      ['vat.html', 'tax', '🧾', '부가가치세 예상 계산기'],
+      ['rent-ratio.html', 'tax', '🏪', '매출 대비 임대료 비중 계산기'],
+    ];
+    (function () {
+      const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+      menu.innerHTML = `<div class="mx-auto max-w-5xl space-y-5 px-4 py-4">${CATEGORIES.map((c) => `
+        <div><p class="mb-2 text-xs font-semibold tracking-wide text-slate-400">${c.name}</p><ul class="space-y-1">
+        ${TOOLS.filter((t) => t[1] === c.id).map((t) => `<li><a href="${t[0]}" class="block rounded-lg px-3 py-2 text-[15px] text-slate-800 hover:bg-brand-50">${t[2]} ${t[3]}</a></li>`).join('')}
+        </ul></div>`).join('')}
+        <div class="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600"><a href="about.html">사이트 소개</a><a href="contact.html">문의</a></div></div>`;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    /* ===== 유틸 ===== */
+    const $ = (id) => document.getElementById(id);
+    const won = (n) => `${Math.round(Number.isFinite(n) ? n : 0).toLocaleString('ko-KR')}원`;
+    const toNum = (s) => { const n = Number(String(s).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+    const val = (id) => toNum($(id).value);
+    const row = (label, value, opt = {}) => `
+      <div class="flex items-baseline justify-between gap-3 py-2 ${opt.strong ? 'border-t border-slate-200 pt-3' : ''}">
+        <span class="${opt.strong ? 'font-semibold text-slate-900' : 'text-slate-600'}">${label}${opt.sub ? `<span class="ml-1 text-xs text-slate-400">${opt.sub}</span>` : ''}</span>
+        <span class="num shrink-0 ${opt.strong ? 'text-lg font-bold text-brand-700' : 'text-slate-900'}">${value}</span>
+      </div>`;
+
+    /* ===== 날짜 (UTC 기준) ===== */
+    const parse = (s) => { const [y, m, d] = String(s).split('-').map(Number); return (y && m && d) ? Date.UTC(y, m - 1, d) : NaN; };
+    const fmt = (t) => { const d = new Date(t); return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`; };
+    function addMonths(t, n) { // 말일 보정 (1/31 + 1개월 → 2/28)
+      const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+      const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      return Date.UTC(y, m, Math.min(day, last));
+    }
+    const annualDays = (years) => Math.min(15 + Math.floor((years - 1) / 2), 25); // 근속 years년 시점 발생 연차
+
+    /* ===== 계산 ===== */
+    let wageMode = 'monthly';
+    function dailyWage() {
+      if (wageMode === 'hourly') return val('hourly') * val('dailyHours');
+      if (wageMode === 'monthly') return val('monthlyHours') > 0 ? val('monthlyWage') / val('monthlyHours') * 8 : 0;
+      return val('directDaily');
+    }
+
+    function update() {
+      document.querySelectorAll('#wageModeBtns button').forEach((b) => {
+        const on = b.dataset.w === wageMode;
+        b.className = `h-11 rounded-xl border text-sm font-semibold transition ${on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-brand-300'}`;
+      });
+      $('hourlyFields').classList.toggle('hidden', wageMode !== 'hourly'); $('hourlyFields').classList.toggle('grid', wageMode === 'hourly');
+      $('monthlyFields').classList.toggle('hidden', wageMode !== 'monthly'); $('monthlyFields').classList.toggle('grid', wageMode === 'monthly');
+      $('directFields').classList.toggle('hidden', wageMode !== 'direct');
+
+      const over5 = $('over5').checked, ok80 = $('attend80').checked;
+      const s = parse($('startDate').value), r = parse($('refDate').value);
+      const valid = Number.isFinite(s) && Number.isFinite(r) && r >= s;
+      const daily = dailyWage();
+      const unused = val('unused');
+      const pay = over5 ? unused * daily : 0;
+
+      // 발생 일정 만들기 (기준일까지 + 다음 1건 예정)
+      const events = [];
+      let monthsDone = 0, yearsDone = 0;
+      if (valid) {
+        for (let m = 1; m <= 11; m++) { const t = addMonths(s, m); if (t <= r) { monthsDone = m; events.push({ t, kind: `${m}개월 개근`, days: 1 }); } }
+        for (let y = 1; y <= 40; y++) { const t = addMonths(s, 12 * y); if (t <= r) { yearsDone = y; events.push({ t, kind: `근속 ${y}년`, days: annualDays(y) }); } else { events.push({ t, kind: `근속 ${y}년 예정`, days: annualDays(y), future: true }); break; } }
+      }
+      const current = yearsDone >= 1 ? annualDays(yearsDone) : monthsDone;
+      const firstYearTotal = monthsDone;
+      const totalSoFar = events.filter((e) => !e.future).reduce((a, e) => a + e.days, 0);
+
+      $('rPayBig').textContent = won(pay);
+      $('rCurrent').textContent = !over5 ? '적용 없음' : !valid ? '-' : `${current}일`;
+      $('rDaily').textContent = won(daily);
+
+      const svc = valid ? Math.round((r - s) / 864e5) : 0;
+      let totalMonths = 0; if (valid) while (totalMonths < 1200 && addMonths(s, totalMonths + 1) <= r) totalMonths++; // 완성된 개월 수
+      $('detailRows').innerHTML =
+        row('근속기간', valid ? `${Math.floor(totalMonths / 12)}년 ${totalMonths % 12}개월` : '-', { sub: valid ? `(${svc.toLocaleString('ko-KR')}일)` : '' })
+        + (yearsDone >= 1
+            ? row('최근 발생 연차', `${current}일`, { sub: `(${fmt(addMonths(s, 12 * yearsDone))} 발생 · ${fmt(addMonths(s, 12 * yearsDone + 12) - 864e5)}까지 사용)` })
+            : row('1년 미만 발생 연차', `${firstYearTotal}일`, { sub: `(${valid ? fmt(addMonths(s, 12) - 864e5) : '-'}까지 사용)` }))
+        + row('입사 후 누적 발생', `${totalSoFar}일`)
+        + row('1일 통상임금', won(daily), { sub: wageMode === 'monthly' ? `(${won(val('monthlyWage'))} ÷ ${val('monthlyHours')}h × 8h)` : wageMode === 'hourly' ? `(${won(val('hourly'))} × ${val('dailyHours')}h)` : '' })
+        + row('미사용 연차', `${unused}일`)
+        + row('연차미사용수당', won(pay), { strong: true });
+
+      $('scheduleRows').innerHTML = !valid ? '' : events.slice(-6).map((e) => `
+        <tr class="border-t border-slate-100 ${e.future ? 'text-slate-400' : 'text-slate-700'}">
+          <td class="px-1.5 py-2">${fmt(e.t).slice(2)}</td><td class="px-1.5 py-2">${e.kind}</td>
+          <td class="px-1.5 py-2 text-right">${e.days}일</td><td class="px-1.5 py-2 text-right">${won(e.days * daily)}</td></tr>`).join('')
+        + (events.length > 6 ? `<tr><td colspan="4" class="px-1.5 pt-2 text-xs text-slate-400">최근 6건만 표시 · 근속 21년 이상은 최대 25일</td></tr>` : '');
+
+      const n = $('notice'); let msg = '', cls = '';
+      if (!over5) { msg = '상시 근로자 5인 미만 사업장은 근로기준법상 연차유급휴가와 연차수당 지급 의무가 없습니다. 근로계약서·취업규칙에 따로 정했다면 그에 따르세요.'; cls = 'bg-amber-50 text-amber-900'; }
+      else if (!valid) { msg = '기준일이 입사일보다 같거나 뒤여야 합니다.'; cls = 'bg-amber-50 text-amber-900'; }
+      else if (!ok80) { msg = '출근율이 80% 미만인 해에는 15일 대신 개근한 달 수만큼(1개월 1일)만 연차가 생깁니다. 표의 일수를 실제 상황에 맞게 조정해 미사용 일수에 넣으세요.'; cls = 'bg-amber-50 text-amber-900'; }
+      else if (unused > current && yearsDone >= 1) { msg = `미사용 일수(${unused}일)가 최근 발생 연차(${current}일)보다 많습니다. 이월 합의분이나 1년 미만 연차를 함께 넣은 것인지 확인하세요.`; cls = 'bg-amber-50 text-amber-900'; }
+      n.className = `rounded-xl p-4 text-sm leading-6 ${cls}`;
+      n.classList.toggle('hidden', !msg); n.textContent = msg;
+    }
+
+    /* ===== 입력 처리 ===== */
+    $('wageModeBtns').addEventListener('click', (e) => { const b = e.target.closest('button[data-w]'); if (b) { wageMode = b.dataset.w; update(); } });
+    document.querySelectorAll('input[data-num], input[data-dec]').forEach((el) => {
+      el.addEventListener('focus', () => el.select());
+      el.addEventListener('input', () => {
+        if (el.hasAttribute('data-num')) {
+          const raw = el.value.replace(/[^0-9]/g, '');
+          el.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+        } else {
+          el.value = el.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        }
+        update();
+      });
+    });
+    ['startDate', 'refDate'].forEach((id) => $(id).addEventListener('input', update));
+    ['over5', 'attend80'].forEach((id) => $(id).addEventListener('change', update));
+    update();
+  </script>
+</body>
+</html>
